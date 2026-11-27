@@ -1,4 +1,6 @@
 ---
+import { routePath, sitePath } from '../lib/site-path';
+
 interface Props {
   currentPath: string;
 }
@@ -14,14 +16,23 @@ const links = [
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="/" aria-label="k18 Labs home">
-      <img class="wordmark-mark" src="/brand/logo-mark.svg" alt="k18" width="40" height="32" />
+    <a class="wordmark" href={sitePath('/')} aria-label="k18 Labs home">
+      <img
+        class="wordmark-mark"
+        src={sitePath('/brand/logo-mark.svg')}
+        alt="k18"
+        width="40"
+        height="32"
+      />
       <small>LABS</small>
     </a>
     <div class="nav-tools">
       <nav class="primary-nav" aria-label="Primary navigation">
         {links.map(({ label, href }) => (
-          <a href={href} aria-current={currentPath.startsWith(href) ? 'page' : undefined}>
+          <a
+            href={sitePath(href)}
+            aria-current={routePath(currentPath).startsWith(href) ? 'page' : undefined}
+          >
             {label}
           </a>
         ))}

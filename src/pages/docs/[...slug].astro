@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../lib/site-path';
 
 function routeSlug(id: string) {
   return id.endsWith('/index') ? id.slice(0, -'/index'.length) : id;
@@ -50,7 +51,7 @@ const next = projectDocs[currentIndex + 1];
       <Content />
       <nav class="doc-pager" aria-label="Documentation pages">
         {previous ? (
-          <a href={`/docs/${routeSlug(previous.id)}/`}>
+          <a href={sitePath(`/docs/${routeSlug(previous.id)}/`)}>
             <small>Previous</small>
             {previous.data.title}
           </a>
@@ -58,12 +59,12 @@ const next = projectDocs[currentIndex + 1];
           <span></span>
         )}
         {next ? (
-          <a href={`/docs/${routeSlug(next.id)}/`}>
+          <a href={sitePath(`/docs/${routeSlug(next.id)}/`)}>
             <small>Next</small>
             {next.data.title}
           </a>
         ) : (
-          <a href="/docs/">
+          <a href={sitePath('/docs/')}>
             <small>All projects</small>Documentation index
           </a>
         )}

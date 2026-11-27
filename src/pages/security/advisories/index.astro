@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { sitePath } from '../../../lib/site-path';
 const advisoryFiles = import.meta.glob('../../../content/advisories/**/*.md');
 const advisories = Object.keys(advisoryFiles).length
   ? (await getCollection('advisories')).sort(
@@ -23,7 +24,7 @@ const advisories = Object.keys(advisoryFiles).length
         {advisories.map((advisory) => (
           <article class="project-row">
             <h2 class="project-title">
-              <a href={`/security/advisories/${advisory.data.id}/`}>{advisory.data.id}</a>
+              <a href={sitePath(`/security/advisories/${advisory.data.id}/`)}>{advisory.data.id}</a>
             </h2>
             <p class="project-description">{advisory.data.title}</p>
             <p class="project-meta project-status">

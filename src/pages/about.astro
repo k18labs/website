@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../lib/site-path';
 ---
 
 <BaseLayout title="About" description="The purpose and engineering principles of k18 Labs.">
@@ -28,10 +29,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
       <h2>Projects</h2>
       <p>
-        <a href="/projects/k18/">k18</a> is an assembly-based x86-64 operating system for static
-        HTTPS hosting and is described by its repository as work in progress.{' '}
-        <a href="/projects/relay/">Relay</a> is a Rust reverse proxy in development. Its design
-        goals are labeled as plans until verified.
+        <a href={sitePath('/projects/k18/')}>k18</a> is an assembly-based x86-64 operating system
+        for static HTTPS hosting and is described by its repository as work in progress.{' '}
+        <a href={sitePath('/projects/relay/')}>Relay</a> is a Rust reverse proxy in development. Its
+        design goals are labeled as plans until verified.
       </p>
       <h2>Source</h2>
       <p>

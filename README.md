@@ -26,7 +26,7 @@ The static output is in `dist/`. To run browser tests locally, install Chromium 
 
 ## Hosting
 
-Use `dist/` as the static artifact for Cloudflare Pages or a conventional static web server. `public/_headers` is a Cloudflare Pages-style example, not proof of live response headers. GitHub Pages requires a separate publishing setup; the included manual workflow only produces a downloadable build artifact and does not deploy it. See [SECURITY.md](SECURITY.md) for header and reporting limitations.
+The site deploys to [GitHub Pages](https://k18labs.github.io/website/) from `main` using the pinned workflow in `.github/workflows/deploy.yml`. The workflow builds for the `/website/` project-site path, checks links and static files, then publishes the artifact. Local builds default to `/`. `public/_headers` is a Cloudflare Pages-style example, not proof of live response headers. See [SECURITY.md](SECURITY.md) for header and reporting limitations.
 
 To package with k18, build this site, then from the k18 repository root run `./k18 pack /absolute/path/to/website/dist/ -n example.org`, replacing the path and hostname. This syntax was checked against the current k18 README. Read the current k18 repository before packaging or hosting a release; see [k18's documentation](https://github.com/k18labs/k18).
 

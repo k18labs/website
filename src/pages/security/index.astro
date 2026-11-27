@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../lib/site-path';
 ---
 
 <BaseLayout
@@ -29,7 +30,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <nav class="project-list" aria-label="Security information">
       <article class="project-row">
         <h2 class="project-title">
-          <a href="/security/disclosure/">Disclosure</a>
+          <a href={sitePath('/security/disclosure/')}>Disclosure</a>
         </h2>
         <p class="project-description">
           How to report a possible vulnerability through GitHub's private reporting flow.
@@ -38,7 +39,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </article>
       <article class="project-row">
         <h2 class="project-title">
-          <a href="/security/advisories/">Advisories</a>
+          <a href={sitePath('/security/advisories/')}>Advisories</a>
         </h2>
         <p class="project-description">
           Approved public security notices and affected-version details.
@@ -47,7 +48,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </article>
       <article class="project-row">
         <h2 class="project-title">
-          <a href="/security/credits/">Researcher credits</a>
+          <a href={sitePath('/security/credits/')}>Researcher credits</a>
         </h2>
         <p class="project-description">Acknowledgements published with permission.</p>
         <span class="project-meta project-status">Public</span>

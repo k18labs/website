@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../lib/site-path';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -71,11 +72,11 @@ const data = project.data;
             <dd>{data.license}</dd>
           </>
         )}
-        {hasDocs && (
+        {hasDocs && data.docs && (
           <>
             <dt>Documentation</dt>
             <dd>
-              <a href={data.docs}>Project overview</a>
+              <a href={sitePath(data.docs)}>Project overview</a>
             </dd>
           </>
         )}

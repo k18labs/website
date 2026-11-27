@@ -7,7 +7,13 @@ import test from 'node:test';
 
 const dist = new URL('../dist/', import.meta.url);
 const distPath = fileURLToPath(dist);
+const basePath = (process.env.SITE_BASE ?? '/').replace(/\/+$/, '');
+const stripBasePath = (pathname) =>
+  basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))
+    ? pathname.slice(basePath.length) || '/'
+    : pathname;
 const routeFile = (pathname) => {
+  pathname = stripBasePath(pathname);
   if (pathname === '/404.html') return '404.html';
   if (pathname.endsWith('/')) return `${pathname.slice(1)}index.html`;
   return pathname.slice(1);
@@ -30,6 +36,7 @@ test('all intended public pages exist in the static output', async () => {
     '/research/',
     '/contribute/',
     '/privacy/',
+    '/license/',
     '/404.html',
   ];
   for (const route of routes) {
@@ -53,14 +60,18 @@ test('every same-origin navigation link resolves to a built route or asset', asy
   const missing = [];
   for (const file of htmlFiles) {
     const html = await readFile(file, 'utf8');
-    for (const [, href] of html.matchAll(/\bhref="([^"]+)"/g)) {
-      const link = new URL(href, 'https://k18labs.test');
-      if (link.origin !== 'https://k18labs.test' || link.pathname === '/') continue;
+    for (const [, targetUrl] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      if (targetUrl.startsWith('#')) continue;
+      const link = new URL(targetUrl, 'https://k18labs.test');
+      if (link.origin !== 'https://k18labs.test') continue;
+      if (basePath && link.pathname !== basePath && !link.pathname.startsWith(`${basePath}/`)) {
+        missing.push(`${file}: path is outside ${basePath}/: ${targetUrl}`);
+      }
       const target = routeFile(link.pathname);
       try {
         await stat(new URL(target, dist));
       } catch {
-        missing.push(`${file}: ${href}`);
+        missing.push(`${file}: ${targetUrl}`);
       }
     }
   }
@@ -77,7 +88,7 @@ test('homepage remains within compressed HTML, CSS, and transfer targets', async
   );
   const assets = await Promise.all(
     [...cssPaths, ...jsPaths, ...imagePaths].map(async (path) => {
-      const filePath = path.replace(/^\//, '');
+      const filePath = stripBasePath(path).replace(/^\//, '');
       return readFile(new URL(filePath, dist));
     }),
   );

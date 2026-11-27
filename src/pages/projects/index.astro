@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../lib/site-path';
 const projects = await getCollection('projects');
 ---
 
@@ -15,7 +16,7 @@ const projects = await getCollection('projects');
       {projects.map((project) => (
         <article class="project-row">
           <h2 class="project-title">
-            <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+            <a href={sitePath(`/projects/${project.id}/`)}>{project.data.title}</a>
           </h2>
           <div>
             <p class="project-description">{project.data.summary}</p>
@@ -31,7 +32,7 @@ const projects = await getCollection('projects');
               ) : (
                 <span>Public source link unavailable</span>
               )}
-              {project.data.docs && <a href={project.data.docs}>Documentation</a>}
+              {project.data.docs && <a href={sitePath(project.data.docs)}>Documentation</a>}
             </p>
           </div>
           <p class="project-meta project-status">
