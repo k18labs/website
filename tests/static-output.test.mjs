@@ -80,6 +80,27 @@ test('every same-origin navigation link resolves to a built route or asset', asy
   assert.deepEqual(missing, []);
 });
 
+test('every page uses the shared theme-aware favicon and browser chrome colors', async () => {
+  async function walk(folder) {
+    const entries = await readdir(folder, { withFileTypes: true });
+    const files = await Promise.all(
+      entries.map(async (entry) => {
+        const path = join(folder, entry.name);
+        return entry.isDirectory() ? walk(path) : path.endsWith('.html') ? [path] : [];
+      }),
+    );
+    return files.flat();
+  }
+
+  const htmlFiles = await walk(distPath);
+  for (const file of htmlFiles) {
+    const html = await readFile(file, 'utf8');
+    assert.match(html, new RegExp(`<link rel="icon" href="${basePath}/brand/logo-mark\\.svg"`));
+    assert.match(html, /theme-color" content="#0a0a0a" media="\(prefers-color-scheme: dark\)"/);
+    assert.match(html, /theme-color" content="#fafafa" media="\(prefers-color-scheme: light\)"/);
+  }
+});
+
 test('homepage remains within compressed HTML, CSS, and transfer targets', async () => {
   const html = await readFile(new URL('index.html', dist));
   const htmlText = html.toString();

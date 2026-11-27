@@ -125,18 +125,19 @@ button {
   font-weight: 760;
   letter-spacing: -0.06em;
 }
-.wordmark-mark {
+.wordmark-mark,
+.wordmark-full {
   display: block;
-  width: 40px;
-  height: 32px;
   object-fit: contain;
   filter: var(--wordmark-mark-filter);
 }
+.wordmark-mark {
+  width: 40px;
+  height: 32px;
+}
 .wordmark-full {
-  display: block;
   width: 48px;
   height: 48px;
-  object-fit: contain;
 }
 .wordmark small {
   margin-left: 0.35rem;

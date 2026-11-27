@@ -61,4 +61,6 @@ test('small k18 mark keeps the supplied geometry and omits only the underline pa
   const markPaths = paths(mark);
   assert.equal(fullPaths.length, 4);
   assert.deepEqual(markPaths, fullPaths.slice(0, 3));
+  assert.match(mark, /prefers-color-scheme:\s*dark/);
+  assert.match(mark, /#f5f5f5/i);
 });
