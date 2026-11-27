@@ -18,6 +18,6 @@ pnpm preview
 
 ## Content and review
 
-Update project metadata through validated content collections. Keep Relay's planned features labeled as plans. Do not add a release, advisory, security claim, license, benchmark, or acknowledgement without an authoritative source and permission where needed. Keep technical pages clear about version and verification scope.
+Update project metadata through validated content collections. Label repository-reported capabilities and unfinished work clearly. Do not add a release, advisory, security claim, license, benchmark, contributor, or acknowledgement without an authoritative source and permission where needed. Keep technical pages clear about version and verification scope.
 
 Keep changes focused and include the commands and results you verified. Do not commit generated `dist/` output or browser-test artifacts.

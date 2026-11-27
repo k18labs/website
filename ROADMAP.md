@@ -49,6 +49,6 @@
 - `pnpm measure:static`: homepage HTML 1,969 B gzip; CSS 3,003 B; JavaScript 0 B; logo and illustration SVG 1,359 B; transfer estimate 6,331 B gzip.
 - The site itself is licensed under Apache-2.0; the root `LICENSE` and `/license/` page identify it.
 - Lighthouse 13.6.0 mobile emulation at 390×844: performance 100, accessibility 100, FCP 0.8 s, LCP 0.9 s, CLS 0, TBT 40 ms. An earlier run scored 86 with 550 ms TBT; later runs scored 100/100.
-- No live domain or hosting headers were provided, so canonical URL and live header behavior remain unverified. The included `_headers` file is configuration guidance only. Private GitHub vulnerability reporting could not be confirmed; site guidance avoids public exploit details and states this limitation.
-- Relay's public repository URL returned 404 when checked. The site labels its planned capabilities as in development and omits the unavailable source link.
-- No production deployment was performed.
+- GitHub Pages is deployed at `https://k18labs.github.io/website/`; homepage, projects route, and logo asset returned HTTP 200. The Pages setting enforces HTTPS. Exact live security headers were not audited, and `public/_headers` remains Cloudflare-style configuration guidance only.
+- Relay and Seal public repositories were verified on 2026-11-26. Their pages and documentation reflect repository-reported capabilities, development status, and limitations.
+- Private GitHub vulnerability reporting could not be confirmed; site guidance avoids public exploit details and states this limitation.

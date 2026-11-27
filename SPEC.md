@@ -11,15 +11,16 @@ Systems engineers, operators, security researchers, and open-source contributors
 ## Product facts
 
 - **k18:** described by the organization as a lightweight x86-64 operating system written in assembly for static HTTPS hosting. Stated design characteristics include TLS 1.3, a small runtime, reproducible builds, and a purpose-built hosting model. These are project descriptions, not independently verified measurements.
-- **Relay:** a Rust reverse proxy in development. Strict HTTP validation, TLS termination, bounded resource use, a small dependency set, async networking, secure defaults, and predictable performance are planned characteristics and must be labeled as such.
-- Project repositories: `https://github.com/k18labs/k18` and `https://github.com/k18labs/relay`. Organization: `https://github.com/k18labs`.
+- **Relay:** an early-development Rust HTTP/1.1 reverse proxy. Its current README reports configured-origin routing, TLS 1.3 ingress, verified HTTPS upstreams, host/path routing, streaming, connection reuse, admission/resource limits, timeouts, and bounded graceful shutdown. It says the project is not a production release and lists Linux x86-64/ARM64 builds, fuzzing, performance measurements, independent review, and signed release artifacts as incomplete.
+- **Seal:** an offline-first Rust CLI for file integrity and signatures. Its current README reports streaming SHA-256, optional BLAKE3, and Ed25519 signatures in OpenSSH SSHSIG records. It says directory manifests are not implemented and lists key-storage hardening, fuzzing, and an independent security audit as unfinished.
+- Project repositories: `https://github.com/k18labs/k18`, `https://github.com/k18labs/relay`, and `https://github.com/k18labs/seal`. Organization: `https://github.com/k18labs`.
 - The current k18 repository (checked 2026-11-26) describes the project as work in progress, lists Apache-2.0, documents `./k18 pack <site-directory> -n <hostname>`, and contains benchmark and security-policy material. Treat these as repository-reported facts with their source linked; do not restate measured results as independently verified.
-- The supplied Relay URL returned 404 when checked on 2026-11-26. Keep its source link unpublished until it is publicly available and verified. Its project description and in-development status remain from the supplied brief.
+- Relay and Seal repository metadata and READMEs were checked on 2026-11-26. Both list Rust and Apache-2.0. Treat implementation details and limitations as repository-reported rather than independently verified.
 - No released version, CVE, GHSA, or public advisory entry is verified for this site. The k18 repository's current security policy points to public issues; private vulnerability reporting is not confirmed as enabled. Do not invite public disclosure of exploit details.
 
 ## Scope
 
-Initial public scope: `/`, `/projects/`, `/projects/k18/`, `/projects/relay/`, `/docs/`, `/docs/k18/`, `/docs/relay/`, `/security/`, `/security/disclosure/`, `/security/advisories/`, `/security/credits/`, `/about/`, `/contribute/`, `/privacy/`, and `/404.html`. Create an optional route only when it contains substantive, accurate content. Research, blog, and releases remain unpublished until content exists.
+Initial public scope: `/`, `/projects/`, `/projects/k18/`, `/projects/relay/`, `/projects/seal/`, `/docs/`, `/docs/k18/`, `/docs/relay/`, `/docs/seal/`, `/security/`, `/security/disclosure/`, `/security/advisories/`, `/security/credits/`, `/about/`, `/contribute/`, `/privacy/`, and `/404.html`. Create an optional route only when it contains substantive, accurate content. Research, blog, and releases remain unpublished until content exists.
 
 The project index and project details use a validated content collection. Documentation uses Markdown collections, generated heading links, build-time syntax highlighting, and static previous/next links where content supports them. The initial docs must state scope and limitations honestly rather than invent setup instructions.
 

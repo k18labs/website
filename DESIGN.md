@@ -41,7 +41,7 @@ The homepage opens with the exact headline “Minimal by design. Secure by princ
 
 ## Content and trust rules
 
-Use only the facts in `SPEC.md` unless verified from authoritative project material. Mark Relay features as planned. Omit licenses, releases, benchmarks, advisory identifiers, CVEs, credits, and supported version claims until verified. Do not say the site is deployed or protected by headers merely because config examples exist.
+Use only the facts in `SPEC.md` unless verified from authoritative project material. Label project-reported capabilities and unfinished work accurately, and avoid implying independent verification. Omit releases, benchmarks, advisory identifiers, CVEs, credits, and supported-version claims until verified. Do not say the site is protected by headers merely because config examples exist.
 
 ## Validation
 

@@ -23,21 +23,34 @@ test('project schema rejects unsupported status and non-repository URLs', async 
   assert.equal(projectSchema.safeParse(valid).success, true);
 });
 
-test('Relay is explicitly in development and describes its capabilities as planned', async () => {
+test('Relay has a public source, license, and repository-reported capabilities', async () => {
   const source = await projectSource('relay');
   assert.match(source, /status: in-development/);
-  assert.match(source, /planned/i);
+  assert.match(source, /repository: https:\/\/github\.com\/k18labs\/relay/);
+  assert.match(source, /license: Apache-2\.0/);
+  assert.match(source, /TLS 1\.3/);
   assert.doesNotMatch(source, /status: stable/);
+});
+
+test('Seal is listed with the verified source and accurately marked development work', async () => {
+  const source = await projectSource('seal');
+  assert.match(source, /status: in-development/);
+  assert.match(source, /repository: https:\/\/github\.com\/k18labs\/seal/);
+  assert.match(source, /license: Apache-2\.0/);
+  assert.match(source, /Ed25519/);
+  assert.match(source, /Directory manifest verification/);
 });
 
 test('unverified project facts are omitted rather than invented', async () => {
   const k18 = await projectSource('k18');
   const relay = await projectSource('relay');
-  for (const source of [k18, relay]) {
+  const seal = await projectSource('seal');
+  for (const source of [k18, relay, seal]) {
     assert.doesNotMatch(source, /release:|benchmark:|version:/i);
   }
   assert.match(k18, /license: Apache-2\.0/);
-  assert.doesNotMatch(relay, /license:/i);
+  assert.match(relay, /license: Apache-2\.0/);
+  assert.match(seal, /license: Apache-2\.0/);
 });
 
 test('small k18 mark keeps the supplied geometry and omits only the underline path', async () => {

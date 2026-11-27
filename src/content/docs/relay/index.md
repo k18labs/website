@@ -1,6 +1,6 @@
 ---
 title: Project overview
-description: Development status and planned design goals for the Relay reverse proxy.
+description: Current capabilities, build commands, and development limits for Relay.
 project: relay
 order: 1
 track: development
@@ -8,22 +8,35 @@ track: development
 
 # Relay overview
 
-Relay is a Rust reverse proxy in development. Its published project brief describes intended work; it does not establish released or verified capabilities.
+Relay is an early-development Rust HTTP/1.1 reverse proxy. Its README describes the current implementation and states that it is not a production release.
 
-## Planned design goals
+## Capabilities reported by the project
 
-- Strict HTTP protocol validation.
-- Secure TLS termination.
-- Bounded resource consumption.
-- Efficient asynchronous networking.
-- A small dependency set and secure defaults.
+- Routes requests only to configured upstream origins.
+- Supports inbound TLS 1.3 and verified HTTPS upstreams.
+- Provides host/path routing, streamed HTTP bodies, and connection reuse.
+- Applies request/connection admission limits, header/body limits, and timeouts.
+- Supports bounded graceful shutdown.
 
-These are plans, not verified implementation results.
+These details come from the project README and have not been independently verified by this site.
 
-## Not documented here
+## Build and run
 
-Installation, compatibility, configuration syntax, release versions, and performance measurements are omitted until current project documentation is available.
+The project README documents these commands using its pinned Rust toolchain:
 
-## Source
+```sh
+cargo build --locked
+cargo test --locked
+cargo run -- check --config relay.example.toml
+cargo run -- run --config relay.example.toml
+```
 
-A public source repository link is not currently available. Check the [k18 Labs GitHub organization](https://github.com/k18labs) for current project information.
+TLS is enabled by default in the documented configuration. The README states that HTTP `CONNECT` and protocol upgrades return 501, and that forwarded client identity headers are stripped.
+
+## Development limits
+
+The project README says Linux x86-64/ARM64 builds, fuzzing, performance measurements, independent security review, and signed release artifacts are incomplete. Release status and performance results are not published here.
+
+## Source and further reading
+
+The [Relay repository](https://github.com/k18labs/relay) includes its [configuration guide](https://github.com/k18labs/relay/blob/main/docs/CONFIGURATION.md), [design](https://github.com/k18labs/relay/blob/main/DESIGN.md), and [threat model](https://github.com/k18labs/relay/blob/main/docs/THREAT_MODEL.md).

@@ -20,7 +20,7 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(10),
-    project: z.enum(['k18', 'relay']),
+    project: z.string().regex(/^[a-z0-9-]+$/),
     order: z.number().int().nonnegative(),
     track: z.enum(['stable', 'development']),
   }),
@@ -31,7 +31,7 @@ const advisories = defineCollection({
   schema: z.object({
     id: z.string().regex(/^K18-SA-\d{4}-\d{3}$/),
     title: z.string().min(1),
-    project: z.enum(['k18', 'relay']),
+    project: z.string().regex(/^[a-z0-9-]+$/),
     published: z.coerce.date(),
     updated: z.coerce.date(),
     severity: z.enum(['critical', 'high', 'medium', 'low', 'informational']),

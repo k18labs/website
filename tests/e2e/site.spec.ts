@@ -16,18 +16,24 @@ test('homepage provides the project overview and valid navigation', async ({ pag
     'href',
     '/projects/relay/',
   );
+  await expect(page.getByRole('link', { name: 'Seal', exact: true }).first()).toHaveAttribute(
+    'href',
+    '/projects/seal/',
+  );
 });
 
 test('homepage and nested pages have no automated WCAG A/AA violations', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   for (const route of [
     '/',
     '/projects/',
     '/projects/k18/',
     '/projects/relay/',
+    '/projects/seal/',
     '/docs/',
     '/docs/k18/',
     '/docs/relay/',
+    '/docs/seal/',
     '/security/',
     '/security/advisories/',
     '/security/disclosure/',
@@ -69,13 +75,20 @@ test('ordinary navigation makes no third-party requests', async ({ page }) => {
 });
 
 test('theme control switches between dark, light, and system modes', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
+  const navbarMark = page.locator('.wordmark-mark');
+  await expect(navbarMark).toHaveCSS('filter', 'brightness(0) invert(1)');
   await page.getByText('Theme', { exact: true }).click();
   await page.getByRole('radio', { name: 'Dark' }).check();
   await expect(page.locator('html')).toHaveCSS('--bg', '#0a0a0a');
   await page.getByRole('radio', { name: 'Light' }).check();
   await expect(page.locator('html')).toHaveCSS('--bg', '#fafafa');
+  await expect(navbarMark).toHaveCSS('filter', 'none');
   await page.getByRole('radio', { name: 'System' }).check();
+  await expect(navbarMark).toHaveCSS('filter', 'brightness(0) invert(1)');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(navbarMark).toHaveCSS('filter', 'none');
 });
 
 test('skip link is first in the keyboard order and visibly focused', async ({ page }) => {
@@ -93,6 +106,34 @@ test('reduced-motion preference disables smooth scrolling', async ({ page }) => 
     .locator('html')
     .evaluate((element) => getComputedStyle(element).scrollBehavior);
   expect(behavior).toBe('auto');
+  const transitionDurations = await page
+    .locator('.project-row')
+    .first()
+    .evaluate((element) =>
+      getComputedStyle(element)
+        .transitionDuration.split(',')
+        .map((value) => {
+          const duration = Number.parseFloat(value);
+          return value.trim().endsWith('ms') ? duration / 1000 : duration;
+        }),
+    );
+  expect(Math.max(...transitionDurations)).toBeLessThanOrEqual(0.00001);
+});
+
+test('project rows and the primary action animate gently on hover', async ({ page }, testInfo) => {
+  test.skip(
+    testInfo.project.name === 'mobile-chromium',
+    'Hover styles are checked on pointer devices.',
+  );
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const row = page.locator('.project-row').first();
+  await row.hover();
+  await expect(row).toHaveCSS('background-color', 'rgb(17, 17, 17)');
+  await expect(row).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -1)');
+  const action = page.getByRole('link', { name: /explore projects/i });
+  await action.hover();
+  await expect(action).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -1)');
 });
 
 test('mobile content fits the viewport without horizontal overflow', async ({ page }) => {
