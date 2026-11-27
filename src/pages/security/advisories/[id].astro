@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const advisoryFiles = import.meta.glob('../../../content/advisories/**/*.md');
+  if (Object.keys(advisoryFiles).length === 0) return [];
+  const advisories = await getCollection('advisories');
+  return Promise.all(
+    advisories.map(async (advisory) => ({ params: { id: advisory.data.id }, props: { advisory } })),
+  );
+}
+
+const { advisory } = Astro.props;
+const { Content } = await render(advisory);
+const data = advisory.data;
+---
+
+<BaseLayout title={`${data.id}: ${data.title}`} description={data.title}>
+  <header class="page-intro">
+    <p class="eyebrow">Security / Advisory / {data.id}</p>
+    <h1>{data.title}</h1>
+    <p>
+      {data.project} · {data.severity} · Published {data.published.toISOString().slice(0, 10)}
+    </p>
+  </header>
+  <div class="project-detail">
+    <article class="prose">
+      <Content />
+    </article>
+    <aside class="detail-aside" aria-label="Advisory details">
+      <dl>
+        <dt>Updated</dt>
+        <dd>{data.updated.toISOString().slice(0, 10)}</dd>
+        <dt>Affected versions</dt>
+        <dd>{data.affected_versions.join(', ') || 'Not specified'}</dd>
+        <dt>Fixed versions</dt>
+        <dd>{data.fixed_versions.join(', ') || 'Not specified'}</dd>
+        {data.cve && (
+          <>
+            <dt>CVE</dt>
+            <dd>{data.cve}</dd>
+          </>
+        )}
+        {data.ghsa && (
+          <>
+            <dt>GHSA</dt>
+            <dd>{data.ghsa}</dd>
+          </>
+        )}
+        {data.references.length > 0 && (
+          <>
+            <dt>References</dt>
+            <dd>
+              {data.references.map((url) => (
+                <a href={url} rel="noopener noreferrer">
+                  Reference ↗
+                </a>
+              ))}
+            </dd>
+          </>
+        )}
+      </dl>
+    </aside>
+  </div>
+</BaseLayout>

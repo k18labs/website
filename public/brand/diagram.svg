@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">A small system boundary</title>
+  <desc id="desc">Nested rectangular boundaries connect a request, a minimal system core, and a static response.</desc>
+  <path d="M24 180h90m252 0h90M114 70v220m252-220v220" stroke="#737373" stroke-width="1"/>
+  <path d="M114 70h252v220H114z" stroke="#737373" stroke-width="1" stroke-dasharray="3 6"/>
+  <path d="M156 112h168v136H156z" stroke="#f5f5f5" stroke-width="1.5"/>
+  <path d="M180 142h120m-120 20h72m-72 20h96m-96 20h48" stroke="#a3a3a3" stroke-width="2"/>
+  <circle cx="24" cy="180" r="3" fill="#f5f5f5"/><circle cx="456" cy="180" r="3" fill="#f5f5f5"/>
+  <text x="24" y="165" fill="#a3a3a3" font-family="monospace" font-size="10">REQUEST</text>
+  <text x="358" y="165" fill="#a3a3a3" font-family="monospace" font-size="10">STATIC</text>
+  <text x="156" y="270" fill="#737373" font-family="monospace" font-size="10">SMALL TRUSTED CORE</text>
+</svg>

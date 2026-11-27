@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Research"
+  description="Published benchmark methodology and engineering measurements for k18 Labs projects."
+>
+  <header class="page-intro">
+    <p class="eyebrow">k18 Labs / Research</p>
+    <h1>Engineering, measured.</h1>
+    <p>
+      Technical results are useful when the setup, versions, and limitations travel with the
+      numbers.
+    </p>
+  </header>
+  <section class="content-grid">
+    <aside class="content-nav">
+      <h2>Report</h2>
+      <p class="meta">k18 / Benchmark</p>
+    </aside>
+    <article class="prose">
+      <h2>k18 beside nginx and Caddy</h2>
+      <p>
+        The k18 repository publishes a comparative test of static-page serving and connection
+        handling. The figures below are reported by the project; this site has not independently
+        reproduced them.
+      </p>
+      <div class="table-scroll" role="region" aria-label="Benchmark throughput table" tabindex="0">
+        <table>
+          <caption>Reported throughput ranges from the project benchmark.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col">k18</th>
+              <th scope="col">nginx + BoringSSL</th>
+              <th scope="col">nginx + OpenSSL</th>
+              <th scope="col">Caddy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">New TLS 1.3 connections / second (full handshake)</th>
+              <td>10,000–11,100</td>
+              <td>3,900–4,100</td>
+              <td>2,100–2,200</td>
+              <td>1,700–1,850</td>
+            </tr>
+            <tr>
+              <th scope="row">HTTPS requests / second (kept connections)</th>
+              <td>109,000–122,000</td>
+              <td>47,000–48,000</td>
+              <td>37,000–40,000</td>
+              <td>9,000–12,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Test setup</h2>
+      <ul>
+        <li>
+          Server: Hetzner cx23, two shared vCPUs, Intel Xeon Skylake at 2.1 GHz, 4 GB RAM. The
+          report notes that some cx23 instances use AMD CPUs; these results are from a Skylake
+          instance.
+        </li>
+        <li>
+          Load generator: Hetzner ccx33 with eight dedicated vCPUs, in the same location and about
+          0.4 ms away.
+        </li>
+        <li>
+          Software: nginx 1.28.3 with BoringSSL and with OpenSSL 3.5.5; Caddy 2.6.2. The report
+          identifies Ubuntu 26.04 and kernel 7.0.0-30 for the comparison servers. BoringSSL is
+          identified by a 2026-11-11 source commit date.
+        </li>
+        <li>
+          All servers served the same 27-byte page and certificate, used TLS 1.3 with X25519, and
+          had logging disabled. Each benchmark row ran for 15 seconds after a one-second warm-up.
+        </li>
+      </ul>
+      <h2>Limits</h2>
+      <p>
+        The report notes shared-vCPU measurements can vary by 10–15% and drift over time. k18's
+        full-handshake comparison was measured on a later night than nginx and Caddy. The results
+        are project-reported and workload-specific; they are not a general performance guarantee.
+      </p>
+      <p>
+        <a
+          href="https://github.com/k18labs/k18/blob/main/bench/README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read the complete benchmark and scripts in the k18 repository ↗
+        </a>
+      </p>
+    </article>
+  </section>
+</BaseLayout>

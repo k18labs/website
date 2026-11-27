@@ -1,0 +1,30 @@
+---
+const links = [
+  ['Projects', '/projects/'],
+  ['Documentation', '/docs/'],
+  ['Security', '/security/'],
+  ['Contribute', '/contribute/'],
+  ['Privacy', '/privacy/'],
+  ['License', '/license/'],
+  ['GitHub', 'https://github.com/k18labs'],
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="wordmark" href="/" aria-label="k18 Labs home">
+      <img class="wordmark-full" src="/brand/logo.svg" alt="" width="48" height="48" />
+      <small>LABS</small>
+    </a>
+    <nav class="footer-links" aria-label="Footer navigation">
+      {links.map(([label, href]) => (
+        <a href={href} rel={href.startsWith('https:') ? 'noopener noreferrer' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <p class="footer-note">
+      © 2026 k18 Labs · Apache-2.0 · Minimal by design. Secure by principle.
+    </p>
+  </div>
+</footer>

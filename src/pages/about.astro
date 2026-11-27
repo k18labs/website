@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description="The purpose and engineering principles of k18 Labs.">
+  <header class="page-intro">
+    <p class="eyebrow">k18 Labs / About</p>
+    <h1>Systems with a smaller footprint.</h1>
+    <p>
+      k18 Labs engineers lightweight, security-first systems software with minimal attack surfaces
+      and independently reviewable security properties.
+    </p>
+  </header>
+  <section class="content-grid">
+    <aside class="content-nav">
+      <h2>Focus</h2>
+      <p class="meta">
+        Minimal by design.
+        <br />
+        Secure by principle.
+      </p>
+    </aside>
+    <article class="prose">
+      <h2>Engineering approach</h2>
+      <p>
+        Keep scope deliberate. Minimize dependencies and runtime surface. Prefer secure defaults,
+        reproducible builds, and resource behavior that can be reasoned about.
+      </p>
+      <h2>Projects</h2>
+      <p>
+        <a href="/projects/k18/">k18</a> is an assembly-based x86-64 operating system for static
+        HTTPS hosting and is described by its repository as work in progress.{' '}
+        <a href="/projects/relay/">Relay</a> is a Rust reverse proxy in development. Its design
+        goals are labeled as plans until verified.
+      </p>
+      <h2>Source</h2>
+      <p>
+        Project source and current release details are maintained in the{' '}
+        <a href="https://github.com/k18labs" target="_blank" rel="noopener noreferrer">
+          k18 Labs GitHub organization
+        </a>
+        .
+      </p>
+    </article>
+  </section>
+</BaseLayout>

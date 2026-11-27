@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const projects = await getCollection('projects');
+---
+
+<BaseLayout title="Projects" description="Systems software projects from k18 Labs.">
+  <header class="page-intro">
+    <p class="eyebrow">k18 Labs / Work</p>
+    <h1>Projects</h1>
+    <p>Lightweight systems software built around constrained scope and security-aware design.</p>
+  </header>
+  <section class="section" aria-label="Project list">
+    <div class="project-list">
+      {projects.map((project) => (
+        <article class="project-row">
+          <h2 class="project-title">
+            <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+          </h2>
+          <div>
+            <p class="project-description">{project.data.summary}</p>
+            <p class="project-meta project-details">
+              {project.data.status ?? 'Status not published'} · {project.data.language} ·{' '}
+              {project.data.license ?? 'License not published'}
+            </p>
+            <p class="project-links">
+              {project.data.repository ? (
+                <a href={project.data.repository} target="_blank" rel="noopener noreferrer">
+                  Source ↗
+                </a>
+              ) : (
+                <span>Public source link unavailable</span>
+              )}
+              {project.data.docs && <a href={project.data.docs}>Documentation</a>}
+            </p>
+          </div>
+          <p class="project-meta project-status">
+            <span class="status-mark" aria-hidden="true"></span>
+            {project.data.status ?? 'Status not published'}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

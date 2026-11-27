@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Security"
+  description="Security practices, coordinated disclosure guidance, and public advisories from k18 Labs."
+>
+  <header class="page-intro">
+    <p class="eyebrow">k18 Labs / Trust</p>
+    <h1>Security</h1>
+    <p>
+      Security claims should be clear about their scope and evidence. k18 Labs supports careful
+      review and coordinated disclosure for its projects.
+    </p>
+  </header>
+  <section class="section">
+    <div class="section-heading">
+      <p class="section-index">01 / Practice</p>
+      <div>
+        <h2>Design for inspection.</h2>
+        <p>
+          Small scope, dependency restraint, secure defaults, reproducible builds, and transparent
+          limitations are engineering aims. They are not a substitute for independent review or
+          proof.
+        </p>
+      </div>
+    </div>
+    <nav class="project-list" aria-label="Security information">
+      <article class="project-row">
+        <h2 class="project-title">
+          <a href="/security/disclosure/">Disclosure</a>
+        </h2>
+        <p class="project-description">
+          How to report a possible vulnerability through GitHub's private reporting flow.
+        </p>
+        <span class="project-meta project-status">Guidance</span>
+      </article>
+      <article class="project-row">
+        <h2 class="project-title">
+          <a href="/security/advisories/">Advisories</a>
+        </h2>
+        <p class="project-description">
+          Approved public security notices and affected-version details.
+        </p>
+        <span class="project-meta project-status">Public</span>
+      </article>
+      <article class="project-row">
+        <h2 class="project-title">
+          <a href="/security/credits/">Researcher credits</a>
+        </h2>
+        <p class="project-description">Acknowledgements published with permission.</p>
+        <span class="project-meta project-status">Public</span>
+      </article>
+    </nav>
+  </section>
+  <section class="section">
+    <div class="section-heading">
+      <p class="section-index">02 / Scope</p>
+      <div>
+        <h2>Version support</h2>
+        <p>
+          Supported-version policies have not been published. Check the individual project
+          repositories for current release and support information.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

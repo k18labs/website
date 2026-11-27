@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Vulnerability disclosure"
+  description="Private vulnerability reporting guidance for k18 Labs projects."
+>
+  <header class="page-intro">
+    <p class="eyebrow">Security / Reporting</p>
+    <h1>Coordinated disclosure</h1>
+    <p>
+      If you believe you found a vulnerability in a k18 Labs project, please report it privately
+      before sharing details publicly.
+    </p>
+  </header>
+  <section class="content-grid">
+    <aside class="content-nav">
+      <h2>Report privately</h2>
+      <p class="meta">GitHub</p>
+    </aside>
+    <article class="prose">
+      <p>
+        Open the repository's{' '}
+        <a href="https://github.com/k18labs/k18/security" target="_blank" rel="noopener noreferrer">
+          Security tab
+        </a>
+        . If GitHub's <strong>Report a vulnerability</strong> option is enabled, use it to send
+        details privately. The current k18 repository policy does not confirm that this option is
+        enabled.
+      </p>
+      <p>
+        Do not post exploit details in a public issue. If private reporting is unavailable, wait for
+        an approved private contact method rather than sending sensitive information through a
+        public channel. The Relay repository's private reporting status cannot be confirmed while
+        its source link is unavailable.
+      </p>
+      <h2>Useful report details</h2>
+      <ul>
+        <li>Which repository and revision or release you examined.</li>
+        <li>Steps to reproduce and the expected versus observed behavior.</li>
+        <li>Impact and any conditions needed to trigger the issue.</li>
+        <li>A safe proof of concept, with secrets and personal data removed.</li>
+      </ul>
+      <h2>Coordination</h2>
+      <p>
+        Please allow time for investigation and a fix before public disclosure. No response-time
+        promise or supported-version list is published yet. We will not ask you to test systems you
+        do not own or have permission to assess.
+      </p>
+    </article>
+  </section>
+</BaseLayout>

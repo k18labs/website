@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const docs = await getCollection('docs');
+const groups = ['k18', 'relay'].map((project) => ({
+  project,
+  entries: docs
+    .filter((entry) => entry.data.project === project)
+    .sort((a, b) => a.data.order - b.data.order),
+}));
+---
+
+<BaseLayout
+  title="Documentation"
+  description="Technical overviews and development documentation for k18 Labs projects."
+>
+  <header class="page-intro">
+    <p class="eyebrow">k18 Labs / Reference</p>
+    <h1>Documentation</h1>
+    <p>
+      Project notes with scope and status called out clearly. Installation and release instructions
+      will be added when verified project documentation is available.
+    </p>
+  </header>
+  <section class="section" aria-label="Documentation by project">
+    {groups.map(({ project, entries }) => (
+      <div class="project-list">
+        <article class="project-row">
+          <h2 class="project-title">
+            <a href={`/docs/${project}/`}>{project}</a>
+          </h2>
+          <p class="project-description">{entries.map((entry) => entry.data.title).join(' · ')}</p>
+          <p class="project-meta project-status">{entries[0]?.data.track ?? 'No docs'}</p>
+        </article>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

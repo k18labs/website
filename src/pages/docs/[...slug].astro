@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+function routeSlug(id: string) {
+  return id.endsWith('/index') ? id.slice(0, -'/index'.length) : id;
+}
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((entry) => ({
+    params: { slug: entry.id.endsWith('/index') ? entry.id.slice(0, -'/index'.length) : entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const projectDocs = (
+  await getCollection('docs', ({ data }) => data.project === entry.data.project)
+).sort((a, b) => a.data.order - b.data.order);
+const currentIndex = projectDocs.findIndex((item) => item.id === entry.id);
+const previous = projectDocs[currentIndex - 1];
+const next = projectDocs[currentIndex + 1];
+---
+
+<BaseLayout title={`${entry.data.project} documentation`} description={entry.data.description}>
+  <header class="page-intro">
+    <p class="eyebrow">Documentation / {entry.data.project}</p>
+    <h1>
+      {entry.data.title}
+      <span class="doc-status">{entry.data.track}</span>
+    </h1>
+    <p>{entry.data.description}</p>
+  </header>
+  <div class="content-grid">
+    <nav class="content-nav" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul>
+        {headings
+          .filter(({ depth }) => depth > 1)
+          .map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+      </ul>
+    </nav>
+    <article class="prose">
+      <Content />
+      <nav class="doc-pager" aria-label="Documentation pages">
+        {previous ? (
+          <a href={`/docs/${routeSlug(previous.id)}/`}>
+            <small>Previous</small>
+            {previous.data.title}
+          </a>
+        ) : (
+          <span></span>
+        )}
+        {next ? (
+          <a href={`/docs/${routeSlug(next.id)}/`}>
+            <small>Next</small>
+            {next.data.title}
+          </a>
+        ) : (
+          <a href="/docs/">
+            <small>All projects</small>Documentation index
+          </a>
+        )}
+      </nav>
+    </article>
+  </div>
+</BaseLayout>

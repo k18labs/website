@@ -1,0 +1,52 @@
+---
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+const links = [
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Documentation', href: '/docs/' },
+  { label: 'Security', href: '/security/' },
+  { label: 'Research', href: '/research/' },
+  { label: 'About', href: '/about/' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="k18 Labs home">
+      <img class="wordmark-mark" src="/brand/logo-mark.svg" alt="k18" width="40" height="32" />
+      <small>LABS</small>
+    </a>
+    <div class="nav-tools">
+      <nav class="primary-nav" aria-label="Primary navigation">
+        {links.map(({ label, href }) => (
+          <a href={href} aria-current={currentPath.startsWith(href) ? 'page' : undefined}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <a href="https://github.com/k18labs" target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+      <details class="theme-picker">
+        <summary>Theme</summary>
+        <fieldset class="theme-options">
+          <legend>Color theme</legend>
+          <label>
+            <input type="radio" name="site-theme" id="theme-system" value="system" checked />
+            System
+          </label>
+          <label>
+            <input type="radio" name="site-theme" id="theme-dark" value="dark" />
+            Dark
+          </label>
+          <label>
+            <input type="radio" name="site-theme" id="theme-light" value="light" />
+            Light
+          </label>
+        </fieldset>
+      </details>
+    </div>
+  </div>
+</header>

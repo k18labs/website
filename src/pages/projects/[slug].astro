@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return Promise.all(
+    projects.map(async (project) => {
+      const relatedDocs = await getCollection('docs', ({ data }) => data.project === project.id);
+      return { params: { slug: project.id }, props: { project, hasDocs: relatedDocs.length > 0 } };
+    }),
+  );
+}
+
+const { project, hasDocs } = Astro.props;
+const { Content } = await render(project);
+const data = project.data;
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <header class="page-intro">
+    <p class="eyebrow">k18 Labs / Project</p>
+    <h1>{data.title}</h1>
+    <p>{data.summary}</p>
+  </header>
+  <div class="project-detail">
+    <div class="detail-copy prose">
+      <h2>Overview</h2>
+      <Content />
+      {data.capabilities.length > 0 && (
+        <>
+          <h2>Stated design characteristics</h2>
+          <ul>
+            {data.capabilities.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {data.plannedFeatures.length > 0 && (
+        <>
+          <h2>Planned capabilities</h2>
+          <p>These items are development goals, not verified or released functionality.</p>
+          <ul>
+            {data.plannedFeatures.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+    <aside class="detail-aside" aria-label="Project information">
+      <dl>
+        <dt>Status</dt>
+        <dd>{data.status ?? 'Not published'}</dd>
+        <dt>Language</dt>
+        <dd>{data.language}</dd>
+        {data.repository && (
+          <>
+            <dt>Source</dt>
+            <dd>
+              <a href={data.repository} target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </dd>
+          </>
+        )}
+        {data.license && (
+          <>
+            <dt>License</dt>
+            <dd>{data.license}</dd>
+          </>
+        )}
+        {hasDocs && (
+          <>
+            <dt>Documentation</dt>
+            <dd>
+              <a href={data.docs}>Project overview</a>
+            </dd>
+          </>
+        )}
+      </dl>
+    </aside>
+  </div>
+</BaseLayout>

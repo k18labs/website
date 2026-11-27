@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+const advisoryFiles = import.meta.glob('../../../content/advisories/**/*.md');
+const advisories = Object.keys(advisoryFiles).length
+  ? (await getCollection('advisories')).sort(
+      (a, b) => b.data.published.getTime() - a.data.published.getTime(),
+    )
+  : [];
+---
+
+<BaseLayout title="Security advisories" description="Public security advisories from k18 Labs.">
+  <header class="page-intro">
+    <p class="eyebrow">Security / Notices</p>
+    <h1>Advisories</h1>
+    <p>Approved public notices for k18 Labs projects.</p>
+  </header>
+  <section class="section" aria-label="Published advisories">
+    {advisories.length === 0 ? (
+      <p class="empty-state">No public security advisories have been published.</p>
+    ) : (
+      <div class="project-list">
+        {advisories.map((advisory) => (
+          <article class="project-row">
+            <h2 class="project-title">
+              <a href={`/security/advisories/${advisory.data.id}/`}>{advisory.data.id}</a>
+            </h2>
+            <p class="project-description">{advisory.data.title}</p>
+            <p class="project-meta project-status">
+              {advisory.data.severity} · {advisory.data.published.toISOString().slice(0, 10)}
+            </p>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>
