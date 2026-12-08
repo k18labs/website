@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const policies = [
+  { name: 'atomik', slug: 'atomik' },
+  { name: 'vNET', slug: 'vNET' },
+  { name: 'relay', slug: 'relay' },
+  { name: 'memguard', slug: 'memguard' },
+  { name: 'seal', slug: 'seal' },
+  { name: 'k18', slug: 'k18' },
+  { name: 'k18-arm', slug: 'k18-arm' }
+].map((project) => ({
+  ...project,
+  url: `https://github.com/k18labs/${project.slug}/blob/main/SECURITY.md`,
+  report: `https://github.com/k18labs/${project.slug}/security/advisories/new`,
+  note: 'Read this repository’s policy and report vulnerabilities through its private advisory form.'
+}));
+---
+<BaseLayout title="Security" description="Security boundaries, disclosure guidance and repository policies for K18Labs projects.">
+  <main id="main-content" class="page-main">
+    <section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light">Security / Project policies</p><h1>Clear boundaries<br />are part of security.</h1><p>Project capabilities and security maturity differ. Use the policy for the repository you are reviewing, and read its current limitations before relying on the software.</p></div></section>
+    <section class="section security-overview"><div class="container security-copy"><p class="eyebrow eyebrow-light">Reporting guidance</p><h2>Keep vulnerability<br /><span>details private.</span></h2><p>Submit every suspected vulnerability through GitHub’s private Security Advisory reporting form for the repository affected. Do not post reports, exploit steps or proof-of-concept code in public issues, pull requests or discussions.</p><p>If private reporting is unavailable for that repository, follow its SECURITY.md for a secure private fallback. Include the affected version or commit, impact and reproduction details; do not include credentials or other people’s data.</p></div></section>
+    <section class="section policy-section"><div class="container"><p class="eyebrow eyebrow-light">Published repository policies</p><div class="policy-list">{policies.map((policy) => <article class="policy-row"><div><h2>{policy.name}</h2><p>{policy.note}</p></div><div class="developer-links"><a class="text-link dark-link" href={policy.url} target="_blank" rel="noreferrer">Read {policy.name} security policy</a><a class="text-link dark-link" href={policy.report} target="_blank" rel="noreferrer">Open {policy.name} advisory form</a></div></article>)}</div><p class="policy-disclaimer">Policies are maintained in each repository and may change. This directory does not establish a central K18Labs security response process or response-time guarantee.</p></div></section>
+  </main>
+</BaseLayout>

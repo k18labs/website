@@ -1,0 +1,126 @@
+---
+import GithubIcon from './GithubIcon.astro';
+---
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="/" aria-label="K18Labs home">
+      <img src="/branding/organization/wordmark-on-light.svg" alt="K18Labs" width="148" height="42" />
+    </a>
+    <details class="mobile-nav">
+      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
+      <div class="mobile-panel">
+        <a href="/solutions/">Solutions</a><a href="/solutions/atomik/">atomik</a><a href="/solutions/vnet/">vNET</a><a href="/solutions/relay/">relay</a><a href="/solutions/memguard/">memguard</a><a href="/solutions/seal/">seal</a><a href="/solutions/k18/">k18</a><a href="/solutions/k18-arm/">k18-arm</a>
+        <a href="/developers/">Developers</a><a href="/engineering/">Engineering</a><a href="/security/">Security</a><a href="/open-source/">Open source</a><a href="/about/">About</a><button class="search-trigger" type="button" data-open-search>Search this site</button><a class="mobile-github" href="https://github.com/k18labs" target="_blank" rel="noreferrer" aria-label="K18Labs source on GitHub"><GithubIcon />K18Labs source</a>
+      </div>
+    </details>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <details class="nav-disclosure">
+        <summary>Solutions <span class="chevron" aria-hidden="true"></span></summary>
+        <div class="nav-panel">
+          <a href="/solutions/">All solutions <span>Explore the portfolio</span></a>
+          <a href="/solutions/atomik/">atomik <span>Compute orchestration</span></a>
+          <a href="/solutions/vnet/">vNET <span>Virtual networking</span></a>
+          <a href="/solutions/relay/">relay <span>Reverse proxy</span></a>
+          <a href="/solutions/memguard/">memguard <span>Memory hardening</span></a>
+          <a href="/solutions/seal/">seal <span>Integrity and signing</span></a>
+          <a href="/solutions/k18/">k18 <span>Operating system</span></a>
+          <a href="/solutions/k18-arm/">k18-arm <span>ARM64 systems</span></a>
+        </div>
+      </details>
+      <a href="/developers/">Developers</a>
+      <details class="nav-disclosure">
+        <summary>Resources <span class="chevron" aria-hidden="true"></span></summary>
+        <div class="nav-panel nav-panel-small">
+          <a href="/engineering/">Engineering <span>Architecture and principles</span></a>
+          <a href="/security/">Security <span>Policies and project boundaries</span></a>
+          <a href="/open-source/">Open source <span>Source and license details</span></a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <button class="search-trigger" type="button" data-open-search aria-label="Search this site">
+        <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><span>Search</span><kbd>Ctrl K</kbd>
+      </button>
+      <a class="header-github" href="https://github.com/k18labs" target="_blank" rel="noreferrer" aria-label="K18Labs source on GitHub"><GithubIcon /></a>
+    </nav>
+  </div>
+</header>
+
+<dialog class="search-dialog" aria-labelledby="search-title">
+  <form method="dialog" class="search-topline"><h2 id="search-title">Search K18Labs</h2><button class="dialog-close" aria-label="Close search">×</button></form>
+  <label class="sr-only" for="site-search">Search projects and pages</label>
+  <input id="site-search" type="search" placeholder="Search projects and pages" autocomplete="off" />
+  <p class="search-hint" aria-live="polite">Search the K18Labs project directory.</p>
+  <ul class="search-results" aria-label="Search results"></ul>
+</dialog>
+
+<script>
+  const navDetails = [...document.querySelectorAll<HTMLDetailsElement>('.nav-disclosure')];
+  const mobileDetails = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  const dialog = document.querySelector<HTMLDialogElement>('.search-dialog');
+  const searchInput = document.querySelector<HTMLInputElement>('#site-search');
+  const results = document.querySelector<HTMLUListElement>('.search-results');
+  const hint = document.querySelector<HTMLElement>('.search-hint');
+
+  mobileDetails?.addEventListener('toggle', () => {
+    mobileDetails.querySelector('summary')?.setAttribute('aria-label', mobileDetails.open ? 'Close navigation' : 'Open navigation');
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (!event.target.closest('.nav-disclosure')) navDetails.forEach((item) => { item.open = false; });
+    if (event.target.closest('.mobile-panel a')) mobileDetails!.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      const openNav = navDetails.find((item) => item.open);
+      navDetails.forEach((item) => { item.open = false; });
+      if (openNav) openNav.querySelector('summary')?.focus();
+      if (mobileDetails?.open) { mobileDetails.open = false; mobileDetails.querySelector('summary')?.focus(); }
+    }
+    const target = event.target;
+    const typing = target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !typing) {
+      event.preventDefault();
+      if (dialog && !dialog.open) { dialog.showModal(); searchInput?.focus(); }
+    }
+  });
+
+  const searchable = [
+    { title: 'All solutions', detail: 'Browse the K18Labs portfolio', href: '/solutions/' },
+    { title: 'Developers', detail: 'Project documentation and contribution guides', href: '/developers/' },
+    { title: 'Engineering', detail: 'Systems, boundaries and design notes', href: '/engineering/' },
+    { title: 'Security', detail: 'Project policies and current limitations', href: '/security/' },
+    { title: 'Open source', detail: 'Repositories and license details', href: '/open-source/' },
+    { title: 'About K18Labs', detail: 'Open systems engineering', href: '/about/' },
+    ...[
+      ['atomik', 'Compute · workload orchestration'], ['vNET', 'Networking · isolated virtual networks'], ['relay', 'Networking · reverse proxy'],
+      ['memguard', 'Security · memory hardening'], ['seal', 'Security · file integrity and signing'], ['k18', 'Systems · x86-64 operating system'], ['k18-arm', 'Systems · ARM64 boot project']
+    ].map(([title, detail]) => ({ title, detail, href: `/solutions/${title === 'vNET' ? 'vnet' : title}/` }))
+  ];
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open-search]').forEach((button) => button.addEventListener('click', () => {
+    dialog?.showModal();
+    searchInput?.focus();
+  }));
+  searchInput?.addEventListener('input', () => {
+    if (!results || !hint) return;
+    const query = searchInput.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (!query) { hint.textContent = 'Search the K18Labs project directory.'; return; }
+    const matches = searchable.filter((item) => `${item.title} ${item.detail}`.toLowerCase().includes(query));
+    hint.textContent = matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'}` : 'No matches. Try a product name or topic.';
+    for (const item of matches) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      const title = document.createElement('strong');
+      const detail = document.createElement('span');
+      a.href = item.href;
+      title.textContent = item.title;
+      detail.textContent = item.detail;
+      a.append(title, detail);
+      li.append(a);
+      results.append(li);
+    }
+  });
+</script>

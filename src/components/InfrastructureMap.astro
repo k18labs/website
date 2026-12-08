@@ -1,0 +1,46 @@
+---
+import { categories, products } from '../data/products';
+
+const rows = categories.map((category, index) => ({
+  category,
+  y: 132 + index * 84,
+  accent: products.find((product) => product.category === category)?.accent ?? '#777986',
+  items: products.filter((product) => product.category === category).map((product, itemIndex) => ({
+    ...product,
+    x: category === 'Compute' ? 428 : itemIndex === 0 ? 318 : 480
+  }))
+}));
+---
+
+<svg class="infrastructure-map" viewBox="0 0 640 420" role="img" aria-label="K18Labs projects connected by category: compute, networking, security and systems.">
+  <g class="infrastructure-map-wires" aria-hidden="true">
+    <path class="infrastructure-trunk" d="M94 256H142M142 132V384" />
+    {rows.map((row) => <>
+      <path class="infrastructure-branch" stroke={row.accent} d={`M142 ${row.y}H${row.items[0].x - 23}`} />
+      {row.items.slice(0, -1).map((item, index) => <path class="infrastructure-branch" stroke={row.accent} d={`M${item.x + 23} ${row.y}H${row.items[index + 1].x - 23}`} />)}
+      <circle class="infrastructure-junction" cx="142" cy={row.y} r="3" />
+    </>)}
+    <circle class="infrastructure-source" cx="142" cy="256" r="5" />
+  </g>
+  <g class="infrastructure-source-mark">
+    <image href="/branding/organization/logo-on-dark.svg" x="50" y="222" width="44" height="44" preserveAspectRatio="xMidYMid meet" />
+    <text x="72" y="290" text-anchor="middle">K18LABS</text>
+  </g>
+  {rows.map((row) => <g class="infrastructure-map-row">
+    <text class="infrastructure-category" x="174" y={row.y - 13}>{row.category.toUpperCase()}</text>
+    {row.items.map((product) => <g class="infrastructure-project">
+      <circle cx={product.x} cy={row.y} r="22" style={`--node-accent:${product.accent}`} />
+      <image href={product.icon} x={product.x - 13} y={row.y - 13} width="26" height="26" preserveAspectRatio="xMidYMid meet" />
+      <text x={product.x} y={row.y + 36} text-anchor="middle">{product.name}</text>
+    </g>)}
+  </g>)}
+</svg>
+<div class="infrastructure-map-mobile" aria-label="K18Labs projects grouped by category">
+  <div class="infrastructure-mobile-source"><img src="/branding/organization/logo-on-dark.svg" alt="" /><strong>K18Labs</strong></div>
+  <div class="infrastructure-mobile-rows">
+    {rows.map((row) => <div class="infrastructure-mobile-row" style={`--row-accent:${row.accent}`}>
+      <p>{row.category}</p>
+      <div>{row.items.map((product) => <span><img src={product.icon} alt="" />{product.name}</span>)}</div>
+    </div>)}
+  </div>
+</div>

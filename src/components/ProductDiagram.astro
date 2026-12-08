@@ -1,0 +1,102 @@
+---
+import type { Product } from '../data/products';
+import type { ProductFlow } from '../data/productFlows';
+
+const { product, diagram } = Astro.props as { product: Product; diagram: ProductFlow };
+const headingId = `diagram-heading-${product.slug}`;
+const titleId = `diagram-svg-title-${product.slug}`;
+const descId = `diagram-desc-${product.slug}`;
+const nodeWidth = 200;
+const nodeHeight = 82;
+const nodesById = new Map(diagram.nodes.map((node) => [node.id, node]));
+
+function wrapText(value: string, limit: number) {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of value.split(/\s+/)) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && next.length > limit) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = next;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+const positionedNodes = diagram.nodes.map((node) => {
+  const labelLines = wrapText(node.label, 22);
+  const detailLines = node.detail ? wrapText(node.detail, 29) : [];
+  const blockHeight = labelLines.length * 16 + (detailLines.length ? 5 + detailLines.length * 13 : 0);
+  const labelY = (nodeHeight - blockHeight) / 2 + 13;
+  return { ...node, labelLines, detailLines, labelY, detailY: labelY + labelLines.length * 16 + 1 };
+});
+
+function edgePath(fromId: string, toId: string) {
+  const from = nodesById.get(fromId)!;
+  const to = nodesById.get(toId)!;
+  if (to.x > from.x) {
+    const startX = from.x + nodeWidth;
+    const startY = from.y + nodeHeight / 2;
+    const endX = to.x - 9;
+    const endY = to.y + nodeHeight / 2;
+    const bendX = startX + (endX - startX) / 2;
+    return `M ${startX} ${startY} H ${bendX} V ${endY} H ${endX}`;
+  }
+  if (to.x < from.x) {
+    const startX = from.x;
+    const startY = from.y + nodeHeight / 2;
+    const endX = to.x + nodeWidth + 9;
+    const endY = to.y + nodeHeight / 2;
+    const bendX = startX + (endX - startX) / 2;
+    return `M ${startX} ${startY} H ${bendX} V ${endY} H ${endX}`;
+  }
+  const centerX = from.x + nodeWidth / 2;
+  if (to.y > from.y) {
+    return `M ${centerX} ${from.y + nodeHeight} V ${to.y - 9}`;
+  }
+  return `M ${centerX} ${from.y} V ${to.y + nodeHeight + 9}`;
+}
+
+const nodeSummary = diagram.nodes.map((node) => `${node.label}${node.detail ? ` (${node.detail})` : ''}`).join('; ');
+---
+
+<section class="product-diagram-section" style={`--product-accent: ${product.accent}`}>
+  <div class="container">
+    <div class="product-diagram-heading">
+      <div><p class="eyebrow">How it works</p><h2 id={headingId}>How {product.name} works</h2></div>
+      <p>{diagram.intro}</p>
+    </div>
+    <figure class="product-diagram">
+      <svg class="product-diagram-svg" viewBox={`0 0 ${diagram.width} ${diagram.height}`} role="img" aria-labelledby={`${titleId} ${descId}`}>
+        <title id={titleId}>{product.name} system flow</title>
+        <desc id={descId}>{diagram.intro} Diagram nodes: {nodeSummary}.</desc>
+        <defs>
+          <marker id={`arrow-${product.slug}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="var(--product-accent)" stroke-width="1.4" />
+          </marker>
+        </defs>
+        {diagram.lanes?.map((lane) => <text class="diagram-lane" x={lane.x} y={lane.y}>{lane.label}</text>)}
+        <g class="diagram-edges" aria-hidden="true">
+          {diagram.edges.map((edge) => <path d={edgePath(edge.from, edge.to)} marker-end={`url(#arrow-${product.slug})`} />)}
+        </g>
+        <g class="diagram-nodes">
+          {positionedNodes.map((node) => <g class="diagram-node" data-status={node.status ?? 'implemented'} transform={`translate(${node.x}, ${node.y})`}>
+            <rect width={nodeWidth} height={nodeHeight} rx="9" />
+            <text class="diagram-node-label" x={nodeWidth / 2} y={node.labelY}>{node.labelLines.map((line, index) => <tspan x={nodeWidth / 2} dy={index === 0 ? 0 : 16}>{line}</tspan>)}</text>
+            {node.detailLines.length > 0 && <text class="diagram-node-detail" x={nodeWidth / 2} y={node.detailY}>{node.detailLines.map((line, index) => <tspan x={nodeWidth / 2} dy={index === 0 ? 0 : 13}>{line}</tspan>)}</text>}
+          </g>)}
+        </g>
+      </svg>
+      <figcaption class="sr-only">{diagram.note}</figcaption>
+      <div class="product-diagram-mobile">
+        {diagram.mobilePaths.map((path) => <div class="diagram-mobile-path">
+          <p>{path.label}</p>
+          <ol>{path.nodes.map((node) => <li>{node}</li>)}</ol>
+        </div>)}
+      </div>
+    </figure>
+  </div>
+</section>

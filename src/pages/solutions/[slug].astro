@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductDiagram from '../../components/ProductDiagram.astro';
+import ProductRow from '../../components/ProductRow.astro';
+import GithubIcon from '../../components/GithubIcon.astro';
+import { products, getProduct } from '../../data/products';
+import { productFlows } from '../../data/productFlows';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { slug: product.slug } }));
+}
+const { slug } = Astro.props;
+const product = getProduct(slug)!;
+const related = products.filter((item) => item.category === product.category && item.slug !== product.slug);
+const diagram = productFlows[product.slug];
+---
+<BaseLayout title={product.name} description={product.summary}>
+  <main id="main-content" class="product-page" style={`--product-accent: ${product.accent}`}>
+    <section class="product-hero dark-section"><div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/solutions/">Solutions</a><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>
+      <div class="product-hero-grid"><div><h1>{product.headline}</h1><p class="product-lead">{product.summary}</p><div class="hero-actions"><a class="button button-light" href={product.repository} target="_blank" rel="noreferrer"><GithubIcon />View source</a><a class="button button-outline" href="#architecture">Architecture</a></div><p class="language-meta">{product.languages.join(' · ')} <span aria-hidden="true">/</span> Source and design notes</p></div><div class="product-mark-large"><img src={product.icon} alt="" width="104" height="104" /><span>{product.name}</span><small>{product.status}</small></div></div>
+    </div></section>
+    <ProductDiagram product={product} diagram={diagram} />
+    <section class="section product-overview"><div class="container product-overview-grid"><div><p class="eyebrow eyebrow-light">Overview</p><h2>{product.name}<br /><span>in context.</span></h2></div><div><p class="overview-copy">{product.detail}</p><p class="status-note"><span class="status-indicator"></span><strong>Current status</strong> {product.status}. Capabilities listed below reflect repository documentation, not a support or production-readiness commitment.</p></div></div></section>
+    <section class="section capabilities-section"><div class="container"><div class="capability-columns"><div><p class="eyebrow eyebrow-light">What exists today</p><h2>Implemented</h2><ul class="capability-list">{product.implemented.map((item) => <li><span class="capability-check" aria-hidden="true">+</span>{item}</li>)}</ul></div><div><p class="eyebrow eyebrow-light">Where work continues</p><h2>In progress</h2><ul class="capability-list planned-list">{product.inProgress.map((item) => <li><span class="capability-check" aria-hidden="true">○</span>{item}</li>)}</ul></div></div></div></section>
+    <section class="section architecture-detail" id="architecture"><div class="container architecture-detail-grid"><div><p class="eyebrow eyebrow-light">Architecture notes</p><h2>Boundaries<br /><span>made visible.</span></h2></div><div><p>{product.architecture}</p><a class="text-link dark-link" href={product.repository} target="_blank" rel="noreferrer">Read the repository documentation</a></div></div></section>
+    {related.length > 0 && <section class="related-section"><div class="container"><p class="eyebrow eyebrow-light">Related areas / {product.category}</p><h2>More from this layer.</h2>{related.map((item) => <ProductRow product={item} />)}</div></section>}
+    <section class="product-source-cta"><div class="container"><div><p class="eyebrow eyebrow-light">Open source</p><h2>Follow the work<br />at its source.</h2></div><a class="button button-dark" href={product.repository} target="_blank" rel="noreferrer">Visit {product.name} on GitHub</a></div></section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import { products } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug } }));
+}
+
+const destination = `/solutions/${Astro.params.slug}/`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <link rel="canonical" href={destination} />
+    <title>Solutions — K18Labs</title>
+  </head>
+  <body>
+    <p>This page has moved to <a href={destination}>K18Labs Solutions</a>.</p>
+  </body>
+</html>

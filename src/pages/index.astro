@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductRow from '../components/ProductRow.astro';
+import GithubIcon from '../components/GithubIcon.astro';
+import InfrastructureMap from '../components/InfrastructureMap.astro';
+import { categories, products } from '../data/products';
+---
+<BaseLayout title="Home" description="Open-source systems software for secure computation, networking and modern infrastructure.">
+  <main id="main-content">
+    <section class="hero dark-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Independent systems engineering</p>
+          <h1>Infrastructure built on <span>better foundations.</span></h1>
+          <p class="hero-intro">Open-source systems software for secure computation, networking and modern infrastructure.</p>
+          <div class="hero-actions"><a class="button button-light" href="/solutions/">Explore solutions</a><a class="button button-outline button-icon" href="https://github.com/k18labs" target="_blank" rel="noreferrer" aria-label="K18Labs source on GitHub"><GithubIcon /></a></div>
+        </div>
+        <div class="hero-art">
+          <InfrastructureMap />
+        </div>
+      </div>
+    </section>
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-heading section-heading-row"><div><h2>Purpose-built technologies.<br /><span>Every layer of infrastructure.</span></h2></div><p class="section-intro">Seven projects, each focused on a specific layer of the stack. Explore what is implemented, what is still in progress, and where each project is headed.</p></div>
+        <div class="product-directory">{categories.map((category) => <div class="product-group"><h3>{category}</h3><div>{products.filter((product) => product.category === category).map((product) => <ProductRow product={product} />)}</div></div>)}</div>
+        <a class="text-link dark-link" href="/solutions/">View all projects</a>
+      </div>
+    </section>
+    <section class="spotlight dark-section">
+      <div class="container spotlight-grid">
+        <div class="spotlight-copy"><p class="eyebrow"><span class="eyebrow-line"></span> Engineering spotlight / atomik</p><h2>Orchestrate computation.<br /><span>Keep control close.</span></h2><p>atomik is a proposed, security-first workload orchestrator. Its design starts on a single Linux system, with optional runtimes and distributed operation still on the roadmap.</p><a class="text-link light-link" href="/solutions/atomik/">Explore atomik</a></div>
+        <div class="code-panel"><div class="code-top"><span>atomik / README.md</span><a href="https://github.com/k18labs/atomik#local-setup" target="_blank" rel="noreferrer">Local setup ↗</a></div><pre><code><span class="code-muted"># Initialize local state and credentials</span>&#10;go run ./cmd/atomik init&#10;&#10;<span class="code-muted"># Start the standalone daemon</span>&#10;go run ./cmd/atomikd standalone</code></pre></div>
+      </div>
+    </section>
+    <section class="section architecture-section">
+      <div class="container architecture-grid">
+        <div><h2>Different layers.<br /><span>One engineering mindset.</span></h2><p class="section-intro">K18Labs projects focus on distinct infrastructure problems. The diagram shows areas of work, not a promise that projects integrate with one another.</p><a class="text-link dark-link" href="/engineering/">How we engineer</a></div>
+        <div class="layer-diagram" role="img" aria-label="Conceptual map of independent K18Labs projects across compute, networking, security and systems. No integrations are implied."><div class="layer-row"><span>Compute</span><b>atomik</b><i style="--line-accent:#4ade80"></i></div><div class="layer-row"><span>Networking</span><b>vNET <em>·</em> relay</b><i style="--line-accent:#3b82f6"></i></div><div class="layer-row"><span>Security</span><b>memguard <em>·</em> seal</b><i style="--line-accent:#a78bfa"></i></div><div class="layer-row"><span>Systems</span><b>k18 <em>·</em> k18-arm</b><i style="--line-accent:#fb923c"></i></div><p class="diagram-caption"><span aria-hidden="true">◇</span> Conceptual portfolio map · projects are independent</p></div>
+      </div>
+    </section>
+    <section class="principles-section"><div class="container"><p class="eyebrow eyebrow-light">What guides the work</p><div class="principles-grid"><article><span>01</span><h3>Secure by design</h3><p>Make security boundaries visible. Document where protections end and unfinished work begins.</p></article><article><span>02</span><h3>Lightweight by default</h3><p>Keep each project focused on the work it needs to do and clear about the tradeoffs it makes.</p></article><article><span>03</span><h3>Open by principle</h3><p>Share source, design notes and current limitations so others can inspect and contribute.</p></article></div></div></section>
+    <section class="closing-section dark-section"><div class="container closing-content"><p class="eyebrow"><span class="eyebrow-line"></span> Start with the source</p><h2>Good infrastructure<br /><span>invites inspection.</span></h2><p>Explore the projects, read the design notes, and follow the work as it develops.</p><div class="hero-actions"><a class="button button-light" href="/solutions/">Browse the portfolio</a><a class="button button-outline button-icon" href="https://github.com/k18labs" target="_blank" rel="noreferrer" aria-label="K18Labs source on GitHub"><GithubIcon /></a></div></div></section>
+  </main>
+</BaseLayout>

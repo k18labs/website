@@ -1,0 +1,11 @@
+---
+import type { Product } from '../data/products';
+const { product } = Astro.props as { product: Product };
+---
+<a class="product-row" href={`/solutions/${product.slug}/`} style={`--product-accent: ${product.accent}`}>
+  <span class="product-row-mark"><img src={product.icon} alt="" width="42" height="42" loading="lazy" /></span>
+  <span class="product-row-name">{product.name}<small>{product.category}</small></span>
+  <span class="product-row-summary">{product.summary}</span>
+  <span class="product-row-status">{product.status}</span>
+  <span class="row-mark" aria-hidden="true"></span>
+</a>

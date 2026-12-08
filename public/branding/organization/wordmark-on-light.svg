@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" role="img" aria-labelledby="title">
+  <title id="title">K18Labs wordmark for light backgrounds</title>
+  <g transform="translate(32 23) scale(.28)">
+    <g transform="translate(-224 -235)">
+      <path fill="#5550C5" d="M450 386 670 253 786 322 450 517Z"/>
+      <path fill="#111111" d="M280 477 376 417Q391 408 391 427V648L541 562Q554 554 554 570V673L473 719 554 831V971L515 948 391 761V870Q391 885 377 880L280 821Z"/>
+      <path fill="#111111" fill-rule="evenodd" d="M583 550 866 380 962 434V568L921 595 968 626V815L631 1018 582 989V779L633 747 583 713ZM671 605V697L879 571V481ZM671 801V893L879 767V677Z"/>
+    </g>
+  </g>
+  <text x="300" y="194" fill="#111111" font-family="Inter,Arial,Helvetica,sans-serif" font-weight="700" font-size="154" letter-spacing="-4">K18Labs</text>
+</svg>

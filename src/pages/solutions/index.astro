@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductRow from '../../components/ProductRow.astro';
+import { categories, products } from '../../data/products';
+---
+<BaseLayout title="Solutions" description="Explore K18Labs solutions across compute, networking, security and systems.">
+  <main id="main-content" class="page-main">
+    <section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light">The portfolio / 07 projects</p><h1>Systems for the layers<br />that matter.</h1><p>Independent projects for compute, networking, security and operating systems. Each page describes current capabilities and work in progress.</p></div></section>
+    <section class="section products-section"><div class="container"><div class="product-directory">{categories.map((category) => <div class="product-group"><h2>{category}</h2><div>{products.filter((product) => product.category === category).map((product) => <ProductRow product={product} />)}</div></div>)}</div></div></section>
+  </main>
+</BaseLayout>

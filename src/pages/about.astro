@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GithubIcon from '../components/GithubIcon.astro';
+---
+<BaseLayout title="About K18Labs" description="K18Labs is an independent systems engineering organization building open infrastructure software.">
+  <main id="main-content" class="page-main">
+    <section class="page-hero about-hero"><div class="container"><p class="eyebrow eyebrow-light">About K18Labs</p><h1>Independent systems<br />engineering.</h1><p>K18Labs builds open-source software for secure computation, networking and modern infrastructure.</p></div></section>
+    <section class="section about-content"><div class="container about-grid"><div><p class="eyebrow eyebrow-light">The work</p><h2>Practical ideas.<br /><span>Open development.</span></h2></div><div><p class="lead-paragraph">The projects focus on tools and systems that are small enough to inspect and specific enough to explain.</p><p>Across the portfolio, the work ranges from a compact operating system and network software to integrity tooling and early memory-protection research. Each project has a separate repository and a different stage of development.</p><p>We aim to make current behavior clear. Documentation should distinguish implementation from design, name limitations, and link directly to source.</p><a class="text-link dark-link" href="/solutions/">Meet the projects</a></div></div></section>
+    <section class="about-cta dark-section"><div class="container"><p class="eyebrow"><span class="eyebrow-line"></span> Explore the work</p><h2>Start with a project.<br /><span>Read the source.</span></h2><div class="hero-actions"><a class="button button-light" href="/solutions/">Browse solutions</a><a class="button button-outline" href="https://github.com/k18labs" target="_blank" rel="noreferrer"><GithubIcon />View source</a></div></div></section>
+  </main>
+</BaseLayout>

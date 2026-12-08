@@ -1,0 +1,17 @@
+---
+import GithubIcon from './GithubIcon.astro';
+import { products } from '../data/products';
+---
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand-block">
+      <a class="footer-brand" href="/" aria-label="K18Labs home"><img src="/branding/organization/wordmark-on-dark.svg" alt="K18Labs" width="148" height="42" /></a>
+      <p>Open systems engineering for secure computation, networking and modern infrastructure.</p>
+    </div>
+    <div class="footer-column"><h2>Explore</h2><a href="/solutions/">Solutions</a><a href="/developers/">Developers</a><a href="/engineering/">Engineering</a><a href="/security/">Security</a><a href="/open-source/">Open source</a><a href="/about/">About K18Labs</a></div>
+    <div class="footer-column"><h2>Solutions</h2>{products.map((product) => <a href={`/solutions/${product.slug}/`}>{product.name}</a>)}<a class="footer-github" href="https://github.com/k18labs" target="_blank" rel="noreferrer" aria-label="K18Labs organization on GitHub"><GithubIcon />GitHub organization</a><a href="/security/">Report a vulnerability</a></div>
+    <div class="footer-column"><h2>Site terms</h2><a href="/LICENSE.txt">Apache-2.0 license</a><a href="/TRADEMARKS.md">Trademark notice</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© {new Date().getFullYear()} K18Labs</span><span>Independent systems engineering</span></div>
+</footer>
