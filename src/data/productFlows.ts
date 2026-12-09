@@ -27,23 +27,25 @@ const chain = (ids: string[]): DiagramEdge[] =>
 
 export const productFlows: Record<string, ProductFlow> = {
   atomik: {
-    width: 1200, height: 260,
-    intro: 'The standalone daemon authenticates a local operator, stores an admitted deployment, and reconciles native processes.',
-    note: 'The native runtime starts trusted host processes; it is not a sandbox. OCI, WASI, and distributed agents are not available in the current code.',
+    width: 1200, height: 340,
+    intro: 'The standalone daemon admits and schedules a deployment, then reconciles supported runtimes against local capacity.',
+    note: 'Native processes run with host privileges. OCI is optional; WASI work is progressing. Distributed agents do not yet provide full recovery or resource enforcement.',
     nodes: [
       { id: 'cli', x: 25, y: 94, label: 'atomik CLI', detail: 'validate · plan · deploy' },
       { id: 'api', x: 260, y: 94, label: 'Loopback API', detail: 'bearer authentication' },
       { id: 'state', x: 495, y: 94, label: 'Admission + SQLite', detail: 'strict spec · revision' },
-      { id: 'controller', x: 730, y: 94, label: 'Controller + scheduler', detail: 'reconcile desired replicas' },
-      { id: 'runtime', x: 965, y: 94, label: 'Native runtime', detail: 'trusted host process' }
+      { id: 'controller', x: 730, y: 94, label: 'Controller + scheduler', detail: 'capacity · health · rollout' },
+      { id: 'native', x: 965, y: 30, label: 'Native runtime', detail: 'host process · not sandboxed' },
+      { id: 'oci', x: 965, y: 130, label: 'OCI runtime', detail: 'optional · digest-pinned' },
+      { id: 'wasi', x: 965, y: 230, label: 'WASI runtime', detail: 'development in progress', status: 'planned' }
     ],
-    edges: chain(['cli', 'api', 'state', 'controller', 'runtime']),
-    mobilePaths: [{ label: 'Standalone workload path', nodes: ['atomik CLI', 'Loopback API', 'Admission + SQLite', 'Controller + scheduler', 'Native runtime'] }]
+    edges: [...chain(['cli', 'api', 'state', 'controller']), { from: 'controller', to: 'native' }, { from: 'controller', to: 'oci' }, { from: 'controller', to: 'wasi' }],
+    mobilePaths: [{ label: 'Standalone workload path', nodes: ['atomik CLI', 'Loopback API', 'Admission + SQLite', 'Capacity and health-aware controller', 'Native process or optional OCI runtime; WASI is in development'] }]
   },
   vnet: {
-    width: 1220, height: 420,
-    intro: 'vNET records local network intent, then reconciles Linux namespaces, virtual links, routing, and firewall policy.',
-    note: 'vNET creates each network with Linux namespaces and per-endpoint veth pairs. Routing stays inside the configured network; endpoints have no default route.',
+    width: 1220, height: 440,
+    intro: 'vNET persists local network intent, reconciles isolated Linux namespaces and firewall policy, and serves private endpoint DNS.',
+    note: 'Local networking and DNS are implemented. WireGuard and identity primitives are progressing, but remote control, cross-host reconciliation and gateways remain incomplete.',
     lanes: [{ label: 'CONTROL PATH', x: 25, y: 30 }, { label: 'PACKET PATH', x: 25, y: 226 }],
     nodes: [
       { id: 'cli', x: 25, y: 52, label: 'vnet CLI / API', detail: 'apply · endpoint changes' },
@@ -54,17 +56,19 @@ export const productFlows: Record<string, ProductFlow> = {
       { id: 'veth', x: 265, y: 250, label: 'Point-to-point veth', detail: 'private link to router' },
       { id: 'router', x: 505, y: 250, label: 'Router namespace', detail: 'isolated forwarding' },
       { id: 'firewall', x: 745, y: 250, label: 'nftables policy', detail: 'deny first · allow rules' },
-      { id: 'allow', x: 985, y: 174, label: 'Configured flow', detail: 'TCP · UDP · ICMP' },
-      { id: 'drop', x: 985, y: 318, label: 'Unmatched traffic', detail: 'dropped by default' }
+      { id: 'allow', x: 985, y: 142, label: 'Allowed flow', detail: 'TCP · UDP · ICMP' },
+      { id: 'drop', x: 985, y: 242, label: 'Unmatched traffic', detail: 'dropped by default' },
+      { id: 'dns', x: 985, y: 342, label: 'Private DNS', detail: 'UDP/TCP · A/AAAA · local' }
     ],
     edges: [
       ...chain(['cli', 'store', 'agent', 'dataplane']),
       ...chain(['endpoint', 'veth', 'router', 'firewall']),
-      { from: 'firewall', to: 'allow' }, { from: 'firewall', to: 'drop' }
+      { from: 'firewall', to: 'allow' }, { from: 'firewall', to: 'drop' }, { from: 'dataplane', to: 'dns' }
     ],
     mobilePaths: [
       { label: 'Control path', nodes: ['vnet CLI / API', 'SQLite controller', 'vnet-agent or immediate CLI apply', 'Linux dataplane'] },
-      { label: 'Packet path', nodes: ['Endpoint namespace', 'Point-to-point veth', 'Router namespace', 'nftables policy', 'Configured flow or default drop'] }
+      { label: 'Packet path', nodes: ['Endpoint namespace', 'Point-to-point veth', 'Router namespace', 'nftables policy', 'Allowed TCP/UDP/ICMP or default drop'] },
+      { label: 'Local name resolution', nodes: ['Endpoint-local resolver', 'Network-scoped authoritative DNS', 'UDP/TCP A and AAAA answers'] }
     ]
   },
   relay: {

@@ -23,31 +23,31 @@ export const products: Product[] = [
   {
     slug: 'atomik', name: 'atomik', category: 'Compute', navSummary: 'Compute orchestration', accent: '#4ADE80', icon: '/branding/products/atomik/icon.svg',
     headline: 'Workload orchestration, built from first principles.',
-    summary: 'A proposed security-first orchestrator for native programs and other workloads, designed to start on one Linux machine.',
-    status: 'Under active development', repository: 'https://github.com/k18labs/atomik', languages: ['Go'],
-    detail: 'atomik is being bootstrapped from its design. Its direction is a small, standalone control plane with declarative state and explicit security boundaries. The project does not claim Kubernetes compatibility or production security certification.',
-    implemented: ['Repository and architecture specification'],
-    inProgress: ['Single-node native workload lifecycle', 'Durable state and reconciliation', 'Runtime adapters for OCI and WebAssembly'],
-    architecture: 'The design starts with a local controller and durable desired state. Runtime adapters are planned behind a narrow boundary, so the first useful system can run without a remote database or K18Labs service.'
+    summary: 'An experimental Go orchestrator that reconciles native processes and optional OCI containers on Linux, with WASI support developing.',
+    status: 'Experimental development', repository: 'https://github.com/k18labs/atomik', languages: ['Go'],
+    detail: 'The standalone daemon now handles desired replicas, local-capacity scheduling, authenticated inspection, logs, stop and scaling operations, and revision rollback. Native processes and explicitly enabled OCI containers are supported; this remains experimental and is not a sandbox or production security certification.',
+    implemented: ['Native and OCI standalone runtimes with reconciliation', 'Health checks, capacity scheduling, logs, stop and scaling', 'Readiness-aware rolling deployment and revision rollback', 'Artifact import and optional trusted signatures for native and WASI artifacts'],
+    inProgress: ['WASI runtime and file artifacts', 'Distributed agents and recovery behavior', 'Release gates, performance work and independent security review'],
+    architecture: 'The standalone control plane persists desired state locally and reconciles it through runtime adapters. Native processes execute with host privileges; OCI support is optional. WASI work is progressing, while distributed agents remain limited and do not provide distributed resource enforcement or full partition recovery.'
   },
   {
     slug: 'vnet', name: 'vNET', category: 'Networking', navSummary: 'Virtual networking', accent: '#3B82F6', icon: '/branding/products/vNET/icon.svg',
     headline: 'Virtual networks with clear boundaries.',
     summary: 'A Rust networking platform for isolated Linux networks, programmable routing and default-deny policy.',
     status: 'Early implementation', repository: 'https://github.com/k18labs/vNET', languages: ['Rust'],
-    detail: 'The local Linux dataplane creates a private router namespace for each network, isolates endpoints in their own namespaces, and applies configured TCP, UDP and ICMP policy with nftables.',
-    implemented: ['Local Linux namespaces and routed virtual Ethernet links', 'Default-deny firewall policy', 'Configuration validation and local API'],
-    inProgress: ['Cross-host encrypted overlays', 'Node enrollment and management authentication', 'Private DNS and gateways'],
-    architecture: 'A local controller stores desired state. An agent reconciles that state into per-network namespaces and firewall rules. Cross-host routing, enrollment and private DNS remain incomplete.'
+    detail: 'The Linux v0.1 path creates isolated router and endpoint namespaces, routes traffic with default-deny nftables policy, and provides network-scoped private DNS. Overlay and identity components are progressing, but cross-host control is not complete.',
+    implemented: ['Isolated Linux namespaces, routed veth links and IPv4/IPv6 forwarding', 'Default-deny TCP, UDP and ICMP policy with anti-spoof checks', 'Network-scoped UDP/TCP A and AAAA DNS for local endpoints', 'Local API with bearer authentication, revision checks and status'],
+    inProgress: ['Authenticated remote agent control and cross-host reconciliation', 'Propagation of enrollment, key rotation and revocation to peers', 'Gateway/NAT enforcement and container or VM adapters'],
+    architecture: 'A SQLite controller stores desired state and a local agent reconciles namespaces, routes, nftables policy and endpoint DNS. Identity and WireGuard overlay primitives exist, but identity changes are not propagated by a remote control loop and cross-host networking is not complete.'
   },
   {
     slug: 'relay', name: 'relay', category: 'Networking', navSummary: 'Reverse proxy', accent: '#2DD4BF', icon: '/branding/products/relay/icon.svg',
     headline: 'A reverse proxy with explicit limits.',
     summary: 'A lightweight Rust proxy for HTTP/1.1, HTTP/2 and HTTP/3 traffic routed to configured upstreams.',
     status: 'Not a production release', repository: 'https://github.com/k18labs/relay', languages: ['Rust'],
-    detail: 'Relay supports inbound HTTP/1.1 and HTTP/2 over TCP/TLS and HTTP/3 over QUIC/TLS. Upstream requests currently use HTTP/1.1, and routes are limited to configured origins.',
-    implemented: ['TLS 1.3 and protocol routing', 'Verified HTTPS upstreams', 'Request limits, timeouts and bounded shutdown'],
-    inProgress: ['Broader protocol interoperability', 'Native-host performance characterization', 'Independent security review and release artifacts'],
+    detail: 'Relay now supports configured HTTP/1.1, HTTP/2 and HTTP/3 ingress, verified HTTPS upstreams over HTTP/1.1, strict routing and bounded request handling. Interoperability and performance work remain open; this is not a production release.',
+    implemented: ['TLS 1.3 with HTTP/1.1 and HTTP/2 over TCP plus HTTP/3 over QUIC', 'Verified HTTPS upstreams and configured host/path routing', 'Streaming bodies, connection reuse, size limits and timeouts', 'Bounded graceful shutdown and external HTTP/3 smoke runs'],
+    inProgress: ['Broader protocol interoperability', 'Native-host performance characterization', 'Independent security review and verified release artifacts'],
     architecture: 'Hyper and Tokio handle TCP traffic, while Quinn and h3 carry HTTP/3 over QUIC. Configuration controls the upstream origins, host and path routes, and connection limits.'
   },
   {
@@ -55,40 +55,40 @@ export const products: Product[] = [
     headline: 'Memory protections you can inspect.',
     summary: 'A native heap hardening and diagnostics project for Windows and Linux applications.',
     status: 'Early development', repository: 'https://github.com/k18labs/memguard', languages: ['C++20'],
-    detail: 'Memguard is an in-process hardening aid, not a sandbox and not a promise of universal memory safety. Protection coverage depends on policy and platform capabilities.',
-    implemented: ['Virtual-memory primitives for Windows and Linux', 'Guarded allocation runtime and C ABI', 'Configuration validation and bounded diagnostics'],
-    inProgress: ['Small-object slabs and medium-object spans', 'Complete CLI/report workflow', 'Release validation and additional adapters'],
-    architecture: 'The current allocator maps memory per allocation and places bounded ownership metadata alongside diagnostics. The planned allocator tiers are not yet complete.'
+    detail: 'Memguard has a cross-platform native allocator with slab, span and guarded virtual-memory paths, C ABI integrations and bounded JSON/SARIF reporting. It remains early development; thresholds are provisional and faults are not automatically classified as heap errors.',
+    implemented: ['Windows/Linux virtual-memory primitives and bounded ownership metadata', '64 KiB small-object slabs and 1 MiB medium-object spans', 'C ABI, linked application launcher and Rust bindings', 'Bounded JSON/SARIF reports, stack-frame capture and emergency error output'],
+    inProgress: ['Empirical tuning of provisional pool thresholds', 'Source-line symbolization and additional platform validation', 'Tag-triggered publication workflow and remaining release gates'],
+    architecture: 'Allocation policy routes small and medium unguarded requests to fixed-capacity pools and guarded or larger allocations to dedicated mappings. Diagnostic capture is bounded; stack frames remain raw addresses and a fault notification does not establish that the fault was caused by heap corruption.'
   },
   {
     slug: 'seal', name: 'seal', category: 'Security', navSummary: 'Integrity and signing', accent: '#A78BFA', icon: '/branding/products/seal/icon.svg',
     headline: 'Make integrity checks part of the workflow.',
     summary: 'An offline-first Rust tool for hashing, signing and verifying files and directory manifests.',
-    status: '1.0 release candidate', repository: 'https://github.com/k18labs/seal', languages: ['Rust'],
+    status: '1.0.0 RC · v1 release on hold', repository: 'https://github.com/k18labs/seal', languages: ['Rust'],
     detail: 'Seal supports streaming SHA-256 hashing, optional BLAKE3, Ed25519 signatures and deterministic directory manifests. Private signing keys are encrypted at rest.',
-    implemented: ['File hashing and encrypted-key signing', 'Strict signed-manifest verification', 'CLI and JSON output'],
-    inProgress: ['Final v1 release review'],
+    implemented: ['File hashing, encrypted-key signing and strict manifest verification', 'Shell completions, progress reporting and read-only manifest inspection', 'Six platform release-candidate archives with SBOM and verified provenance attestations'],
+    inProgress: ['Production v1 release is on hold pending a maintainer go decision', 'Further v1.1 CLI improvements and documentation'],
     architecture: 'Hashing and manifest creation work offline. A signature proves that data matches a signing key; the user still needs a trusted way to obtain and select the correct public key.'
   },
   {
     slug: 'k18', name: 'k18', category: 'Systems', navSummary: 'x86-64 operating system', accent: '#FB923C', icon: '/branding/products/k18/icon.svg',
     headline: 'A tiny operating system for static sites.',
-    summary: 'An x86-64 system written in assembly that serves static files over HTTPS with a compact, purpose-built stack.',
+    summary: 'A 15 KB x86-64 system that boots in BIOS, UEFI or GRUB and serves bundled static files over HTTPS.',
     status: 'Work in progress', repository: 'https://github.com/k18labs/k18', languages: ['x86-64 assembly'],
-    detail: 'k18 boots as a small standalone system with virtio networking, TCP, TLS 1.3 and an HTTP subset suited to static content. A site and its certificate are packaged into the disk image.',
-    implemented: ['BIOS, UEFI and GRUB boot paths', 'Static GET and HEAD responses', 'QEMU and network regression tooling'],
-    inProgress: ['Ongoing network and browser compatibility work'],
-    architecture: 'The boot path enters long mode and brings up a virtio network interface. A minimal TCP and TLS stack serves image-bundled files; the system does not include a general-purpose filesystem or shell.'
+    detail: 'k18 packages a static site and certificate into a small bootable image. It supports DHCP or fixed addressing, TLS 1.3, compressed responses and a bounded HTTP subset. It is purpose-built for static serving and has no shell or general-purpose filesystem.',
+    implemented: ['BIOS, UEFI and GRUB boot paths with virtio networking', 'TLS 1.3 static GET/HEAD and port 80 redirect behavior', 'DHCP or fixed addressing, compression, ETags and bounded connections', 'QEMU publishing workflow, hostile-client suite and regression tooling'],
+    inProgress: ['Hardware and browser compatibility across a wider matrix', 'Ongoing network and TLS interoperability work'],
+    architecture: 'The boot path brings up long mode and a virtio network interface, then serves image-bundled response bytes through its own compact network and TLS stack. The design intentionally has no writable general filesystem, shell or outbound connections.'
   },
   {
     slug: 'k18-arm', name: 'k18-arm', category: 'Systems', navSummary: 'ARM64 boot project', accent: '#FB923C', icon: '/branding/products/k18-arm/icon.svg',
-    headline: 'Taking the k18 approach to ARM64.',
-    summary: 'An early AArch64 restart with a hand-written UEFI boot seed and a roadmap toward k18 parity.',
-    status: 'Early development', repository: 'https://github.com/k18labs/k18-arm', languages: ['AArch64 assembly'],
-    detail: 'The project starts with the architecture-specific boot path. It is separate from the x86-64 k18 system, and broad feature parity is a roadmap goal rather than a current capability.',
-    implemented: ['AArch64 UEFI boot seed'],
-    inProgress: ['Boot and platform foundations', 'A staged path toward k18 feature parity'],
-    architecture: 'The initial work establishes an AArch64 UEFI entry point. Networking, TLS and static serving are not presented as completed ARM features.'
+    headline: 'AArch64 edition, starting with its design.',
+    summary: 'A separate ARM64 bare-metal system project, currently represented by architecture documentation and implementation plans.',
+    status: 'Design and planning', repository: 'https://github.com/k18labs/k18-arm', languages: ['AArch64 (planned)'],
+    detail: 'The repository currently contains design documentation and a porting plan; it does not yet contain an EFI loader or kernel implementation. The plan targets UEFI boot on QEMU virt with virtio networking.',
+    implemented: ['Architecture and verification plan'],
+    inProgress: ['UEFI loader and kernel foundations', 'AArch64 networking and TLS implementation', 'QEMU boot and protocol verification'],
+    architecture: 'The plan separates a small EFI loader from a freestanding kernel, with the kernel owning memory protection, timers, entropy, virtio and network protocols after handoff. No ARM64 runtime capabilities are claimed as implemented.'
   },
   {
     slug: 'nucleus', name: 'nucleus', category: 'Systems', navSummary: 'Self-hosted backend platform', accent: '#EAB308', icon: '/branding/products/nucleus/icon.svg',
