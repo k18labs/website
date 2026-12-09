@@ -22,7 +22,7 @@ import { categories, products } from '../data/products';
     </section>
     <section class="section products-section" id="products">
       <div class="container">
-        <div class="section-heading section-heading-row"><div><h2>Purpose-built technologies.<br /><span>Every layer of infrastructure.</span></h2></div><p class="section-intro">Seven projects, each focused on a specific layer of the stack. Explore what is implemented, what is still in progress, and where each project is headed.</p></div>
+        <div class="section-heading section-heading-row"><div><h2>Purpose-built technologies.<br /><span>Every layer of infrastructure.</span></h2></div><p class="section-intro">{products.length} projects, each focused on a specific layer of the stack. Explore what is implemented, what is still in progress, and where each project is headed.</p></div>
         <div class="product-directory">{categories.map((category) => <div class="product-group"><h3>{category}</h3><div>{products.filter((product) => product.category === category).map((product) => <ProductRow product={product} />)}</div></div>)}</div>
         <a class="text-link dark-link" href="/solutions/">View all projects</a>
       </div>

@@ -1,5 +1,7 @@
 ---
 import GithubIcon from './GithubIcon.astro';
+import { products } from '../data/products';
+const searchableProducts = products.map((product) => ({ title: product.name, detail: `${product.category} · ${product.summary}`, href: `/solutions/${product.slug}/` }));
 ---
 
 <header class="site-header">
@@ -10,7 +12,7 @@ import GithubIcon from './GithubIcon.astro';
     <details class="mobile-nav">
       <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
       <div class="mobile-panel">
-        <a href="/solutions/">Solutions</a><a href="/solutions/atomik/">atomik</a><a href="/solutions/vnet/">vNET</a><a href="/solutions/relay/">relay</a><a href="/solutions/memguard/">memguard</a><a href="/solutions/seal/">seal</a><a href="/solutions/k18/">k18</a><a href="/solutions/k18-arm/">k18-arm</a>
+        <a href="/solutions/">All solutions</a>{products.map((product) => <a href={`/solutions/${product.slug}/`}>{product.name}</a>)}
         <a href="/developers/">Developers</a><a href="/engineering/">Engineering</a><a href="/security/">Security</a><a href="/open-source/">Open source</a><a href="/about/">About</a><button class="search-trigger" type="button" data-open-search>Search this site</button><a class="mobile-github" href="https://github.com/k18labs" target="_blank" rel="noreferrer" aria-label="K18Labs source on GitHub"><GithubIcon />K18Labs source</a>
       </div>
     </details>
@@ -19,13 +21,7 @@ import GithubIcon from './GithubIcon.astro';
         <summary>Solutions <span class="chevron" aria-hidden="true"></span></summary>
         <div class="nav-panel">
           <a href="/solutions/">All solutions <span>Explore the portfolio</span></a>
-          <a href="/solutions/atomik/">atomik <span>Compute orchestration</span></a>
-          <a href="/solutions/vnet/">vNET <span>Virtual networking</span></a>
-          <a href="/solutions/relay/">relay <span>Reverse proxy</span></a>
-          <a href="/solutions/memguard/">memguard <span>Memory hardening</span></a>
-          <a href="/solutions/seal/">seal <span>Integrity and signing</span></a>
-          <a href="/solutions/k18/">k18 <span>Operating system</span></a>
-          <a href="/solutions/k18-arm/">k18-arm <span>ARM64 systems</span></a>
+          {products.map((product) => <a href={`/solutions/${product.slug}/`}>{product.name} <span>{product.navSummary}</span></a>)}
         </div>
       </details>
       <a href="/developers/">Developers</a>
@@ -54,7 +50,7 @@ import GithubIcon from './GithubIcon.astro';
   <ul class="search-results" aria-label="Search results"></ul>
 </dialog>
 
-<script>
+<script define:vars={{ searchableProducts }}>
   const navDetails = [...document.querySelectorAll<HTMLDetailsElement>('.nav-disclosure')];
   const mobileDetails = document.querySelector<HTMLDetailsElement>('.mobile-nav');
   const dialog = document.querySelector<HTMLDialogElement>('.search-dialog');
@@ -93,10 +89,7 @@ import GithubIcon from './GithubIcon.astro';
     { title: 'Security', detail: 'Project policies and current limitations', href: '/security/' },
     { title: 'Open source', detail: 'Repositories and license details', href: '/open-source/' },
     { title: 'About K18Labs', detail: 'Open systems engineering', href: '/about/' },
-    ...[
-      ['atomik', 'Compute · workload orchestration'], ['vNET', 'Networking · isolated virtual networks'], ['relay', 'Networking · reverse proxy'],
-      ['memguard', 'Security · memory hardening'], ['seal', 'Security · file integrity and signing'], ['k18', 'Systems · x86-64 operating system'], ['k18-arm', 'Systems · ARM64 boot project']
-    ].map(([title, detail]) => ({ title, detail, href: `/solutions/${title === 'vNET' ? 'vnet' : title}/` }))
+    ...searchableProducts
   ];
 
   document.querySelectorAll<HTMLButtonElement>('[data-open-search]').forEach((button) => button.addEventListener('click', () => {

@@ -167,5 +167,36 @@ export const productFlows: Record<string, ProductFlow> = {
     ],
     edges: chain(['uefi', 'loader', 'handoff', 'network', 'server']),
     mobilePaths: [{ label: 'Proposed AArch64 path', nodes: ['UEFI firmware', 'EFI loader', 'Kernel handoff', 'Planned virtio and network stack', 'Planned TLS and static HTTP'] }]
+  },
+  nucleus: {
+    width: 1480, height: 420,
+    intro: 'The design draft puts project-scoped identity and authorization in front of shared services, persistence and background work.',
+    note: 'Proposed architecture only. The nucleus repository does not yet contain an implementation.',
+    lanes: [{ label: 'REQUEST AND CONTROL PATH', x: 20, y: 25 }, { label: 'PROPOSED SERVICE BOUNDARIES', x: 20, y: 294 }],
+    nodes: [
+      { id: 'clients', x: 20, y: 62, label: 'Clients + SDKs', detail: 'REST · gRPC · WebSocket', status: 'design' },
+      { id: 'console', x: 20, y: 178, label: 'Admin console', detail: 'uses the same service APIs', status: 'design' },
+      { id: 'adapters', x: 260, y: 120, label: 'API adapters', detail: 'validate · authenticate · map errors', status: 'design' },
+      { id: 'identity', x: 500, y: 120, label: 'Identity + scope', detail: 'project-scoped request context', status: 'design' },
+      { id: 'policy', x: 740, y: 120, label: 'Authorization + quotas', detail: 'shared policy enforcement', status: 'design' },
+      { id: 'services', x: 980, y: 120, label: 'Service layer', detail: 'business rules · transactions', status: 'design' },
+      { id: 'database', x: 1220, y: 12, label: 'Database adapters', detail: 'SQLite · PostgreSQL', status: 'design' },
+      { id: 'storage', x: 1220, y: 112, label: 'Object storage', detail: 'local · S3-compatible', status: 'design' },
+      { id: 'queue', x: 1220, y: 212, label: 'Durable queue + outbox', detail: 'jobs · event delivery', status: 'design' },
+      { id: 'audit', x: 740, y: 314, label: 'Audit + telemetry', detail: 'redacted operational records', status: 'design' },
+      { id: 'workers', x: 980, y: 314, label: 'Isolated WASM workers', detail: 'restricted capabilities · limits', status: 'design' },
+      { id: 'realtime', x: 1220, y: 314, label: 'Realtime dispatcher', detail: 'outbox-backed delivery', status: 'design' }
+    ],
+    edges: [
+      { from: 'clients', to: 'adapters' }, { from: 'console', to: 'adapters' },
+      ...chain(['adapters', 'identity', 'policy', 'services']),
+      { from: 'services', to: 'database' }, { from: 'services', to: 'storage' },
+      { from: 'services', to: 'queue' }, { from: 'services', to: 'audit' },
+      { from: 'queue', to: 'workers' }, { from: 'queue', to: 'realtime' }
+    ],
+    mobilePaths: [
+      { label: 'Proposed request path', nodes: ['Clients and SDKs', 'API adapters', 'Project-scoped identity', 'Authorization and quotas', 'Shared service layer', 'SQLite / PostgreSQL or local / S3-compatible storage'] },
+      { label: 'Proposed background work', nodes: ['Shared service layer', 'Durable queue and outbox', 'Restricted WASM workers or realtime dispatcher'] }
+    ]
   }
 };

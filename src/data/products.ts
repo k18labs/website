@@ -3,6 +3,7 @@ export type Product = {
   slug: string;
   name: string;
   category: ProductCategory;
+  navSummary: string;
   accent: string;
   icon: string;
   headline: string;
@@ -14,11 +15,13 @@ export type Product = {
   implemented: string[];
   inProgress: string[];
   architecture: string;
+  documentationUrl?: string;
+  documentationLabel?: string;
 };
 
 export const products: Product[] = [
   {
-    slug: 'atomik', name: 'atomik', category: 'Compute', accent: '#4ADE80', icon: '/branding/products/atomik/icon.svg',
+    slug: 'atomik', name: 'atomik', category: 'Compute', navSummary: 'Compute orchestration', accent: '#4ADE80', icon: '/branding/products/atomik/icon.svg',
     headline: 'Workload orchestration, built from first principles.',
     summary: 'A proposed security-first orchestrator for native programs and other workloads, designed to start on one Linux machine.',
     status: 'Under active development', repository: 'https://github.com/k18labs/atomik', languages: ['Go'],
@@ -28,7 +31,7 @@ export const products: Product[] = [
     architecture: 'The design starts with a local controller and durable desired state. Runtime adapters are planned behind a narrow boundary, so the first useful system can run without a remote database or K18Labs service.'
   },
   {
-    slug: 'vnet', name: 'vNET', category: 'Networking', accent: '#3B82F6', icon: '/branding/products/vNET/icon.svg',
+    slug: 'vnet', name: 'vNET', category: 'Networking', navSummary: 'Virtual networking', accent: '#3B82F6', icon: '/branding/products/vNET/icon.svg',
     headline: 'Virtual networks with clear boundaries.',
     summary: 'A Rust networking platform for isolated Linux networks, programmable routing and default-deny policy.',
     status: 'Early implementation', repository: 'https://github.com/k18labs/vNET', languages: ['Rust'],
@@ -38,7 +41,7 @@ export const products: Product[] = [
     architecture: 'A local controller stores desired state. An agent reconciles that state into per-network namespaces and firewall rules. Cross-host routing, enrollment and private DNS remain incomplete.'
   },
   {
-    slug: 'relay', name: 'relay', category: 'Networking', accent: '#2DD4BF', icon: '/branding/products/relay/icon.svg',
+    slug: 'relay', name: 'relay', category: 'Networking', navSummary: 'Reverse proxy', accent: '#2DD4BF', icon: '/branding/products/relay/icon.svg',
     headline: 'A reverse proxy with explicit limits.',
     summary: 'A lightweight Rust proxy for HTTP/1.1, HTTP/2 and HTTP/3 traffic routed to configured upstreams.',
     status: 'Not a production release', repository: 'https://github.com/k18labs/relay', languages: ['Rust'],
@@ -48,7 +51,7 @@ export const products: Product[] = [
     architecture: 'Hyper and Tokio handle TCP traffic, while Quinn and h3 carry HTTP/3 over QUIC. Configuration controls the upstream origins, host and path routes, and connection limits.'
   },
   {
-    slug: 'memguard', name: 'memguard', category: 'Security', accent: '#F87171', icon: '/branding/products/memguard/icon.svg',
+    slug: 'memguard', name: 'memguard', category: 'Security', navSummary: 'Memory hardening', accent: '#F87171', icon: '/branding/products/memguard/icon.svg',
     headline: 'Memory protections you can inspect.',
     summary: 'A native heap hardening and diagnostics project for Windows and Linux applications.',
     status: 'Early development', repository: 'https://github.com/k18labs/memguard', languages: ['C++20'],
@@ -58,7 +61,7 @@ export const products: Product[] = [
     architecture: 'The current allocator maps memory per allocation and places bounded ownership metadata alongside diagnostics. The planned allocator tiers are not yet complete.'
   },
   {
-    slug: 'seal', name: 'seal', category: 'Security', accent: '#A78BFA', icon: '/branding/products/seal/icon.svg',
+    slug: 'seal', name: 'seal', category: 'Security', navSummary: 'Integrity and signing', accent: '#A78BFA', icon: '/branding/products/seal/icon.svg',
     headline: 'Make integrity checks part of the workflow.',
     summary: 'An offline-first Rust tool for hashing, signing and verifying files and directory manifests.',
     status: '1.0 release candidate', repository: 'https://github.com/k18labs/seal', languages: ['Rust'],
@@ -68,7 +71,7 @@ export const products: Product[] = [
     architecture: 'Hashing and manifest creation work offline. A signature proves that data matches a signing key; the user still needs a trusted way to obtain and select the correct public key.'
   },
   {
-    slug: 'k18', name: 'k18', category: 'Systems', accent: '#FB923C', icon: '/branding/products/k18/icon.svg',
+    slug: 'k18', name: 'k18', category: 'Systems', navSummary: 'x86-64 operating system', accent: '#FB923C', icon: '/branding/products/k18/icon.svg',
     headline: 'A tiny operating system for static sites.',
     summary: 'An x86-64 system written in assembly that serves static files over HTTPS with a compact, purpose-built stack.',
     status: 'Work in progress', repository: 'https://github.com/k18labs/k18', languages: ['x86-64 assembly'],
@@ -78,7 +81,7 @@ export const products: Product[] = [
     architecture: 'The boot path enters long mode and brings up a virtio network interface. A minimal TCP and TLS stack serves image-bundled files; the system does not include a general-purpose filesystem or shell.'
   },
   {
-    slug: 'k18-arm', name: 'k18-arm', category: 'Systems', accent: '#FB923C', icon: '/branding/products/k18-arm/icon.svg',
+    slug: 'k18-arm', name: 'k18-arm', category: 'Systems', navSummary: 'ARM64 boot project', accent: '#FB923C', icon: '/branding/products/k18-arm/icon.svg',
     headline: 'Taking the k18 approach to ARM64.',
     summary: 'An early AArch64 restart with a hand-written UEFI boot seed and a roadmap toward k18 parity.',
     status: 'Early development', repository: 'https://github.com/k18labs/k18-arm', languages: ['AArch64 assembly'],
@@ -86,6 +89,16 @@ export const products: Product[] = [
     implemented: ['AArch64 UEFI boot seed'],
     inProgress: ['Boot and platform foundations', 'A staged path toward k18 feature parity'],
     architecture: 'The initial work establishes an AArch64 UEFI entry point. Networking, TLS and static serving are not presented as completed ARM features.'
+  },
+  {
+    slug: 'nucleus', name: 'nucleus', category: 'Systems', navSummary: 'Self-hosted backend platform', accent: '#EAB308', icon: '/branding/products/nucleus/icon.svg',
+    headline: 'A self-hosted backend, designed around clear boundaries.',
+    summary: 'A proposed Go platform for authentication, structured data, object storage, realtime events, isolated functions, durable queues and secrets.',
+    status: 'Design phase', repository: 'https://github.com/k18labs/nucleus', languages: ['Go (planned)'],
+    detail: 'The nucleus repository currently contains a design draft, not an implementation. It proposes a modular Go monolith with a standalone SQLite and local-storage profile, with PostgreSQL and S3-compatible adapters for larger installations.',
+    implemented: ['Architecture and threat model draft'],
+    inProgress: ['Go service and CLI foundation', 'Project-scoped identity, authorization and data APIs', 'Standalone storage and administration console'],
+    architecture: 'The design places REST, gRPC and WebSocket adapters in front of shared identity, authorization and service layers. Those services are planned to use database and object-storage adapters, plus an outbox for durable jobs and realtime delivery. The design also proposes restricted WASM workers. These are planned boundaries; none are implemented yet.'
   }
 ];
 

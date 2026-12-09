@@ -7,7 +7,7 @@ const rows = categories.map((category, index) => ({
   accent: products.find((product) => product.category === category)?.accent ?? '#777986',
   items: products.filter((product) => product.category === category).map((product, itemIndex) => ({
     ...product,
-    x: category === 'Compute' ? 428 : itemIndex === 0 ? 318 : 480
+    x: category === 'Compute' ? 428 : products.filter((product) => product.category === category).length >= 3 ? 258 + itemIndex * 124 : itemIndex === 0 ? 318 : 480
   }))
 }));
 ---
