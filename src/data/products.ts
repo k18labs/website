@@ -24,10 +24,10 @@ export const products: Product[] = [
     slug: 'atomik', name: 'atomik', category: 'Compute', navSummary: 'Compute orchestration', accent: '#4ADE80', icon: '/branding/products/atomik/icon.svg',
     headline: 'Workload orchestration, built from first principles.',
     summary: 'An experimental Go orchestrator that reconciles native processes and optional OCI containers on Linux, with WASI support developing.',
-    status: 'Experimental development', repository: 'https://github.com/k18labs/atomik', languages: ['Go'],
+    status: 'Experimental development · Linux', repository: 'https://github.com/k18labs/atomik', languages: ['Go'],
     detail: 'The standalone daemon now handles desired replicas, local-capacity scheduling, authenticated inspection, logs, stop and scaling operations, and revision rollback. Native processes and explicitly enabled OCI containers are supported; this remains experimental and is not a sandbox or production security certification.',
-    implemented: ['Native and OCI standalone runtimes with reconciliation', 'Health checks, capacity scheduling, logs, stop and scaling', 'Readiness-aware rolling deployment and revision rollback', 'Artifact import and optional trusted signatures for native and WASI artifacts'],
-    inProgress: ['WASI runtime and file artifacts', 'Distributed agents and recovery behavior', 'Release gates, performance work and independent security review'],
+    implemented: ['Native and OCI standalone runtimes with reconciliation', 'Health checks, capacity scheduling, logs, stop and scaling', 'Readiness-aware rolling deployment and revision rollback', 'Artifact import and trusted signatures for native and WASI file artifacts'],
+    inProgress: ['WASI Preview 1 execution runtime', 'Distributed agents and recovery behavior', 'Release gates, performance work and independent security review'],
     architecture: 'The standalone control plane persists desired state locally and reconciles it through runtime adapters. Native processes execute with host privileges; OCI support is optional. WASI work is progressing, while distributed agents remain limited and do not provide distributed resource enforcement or full partition recovery.'
   },
   {
@@ -54,10 +54,10 @@ export const products: Product[] = [
     slug: 'memguard', name: 'memguard', category: 'Security', navSummary: 'Memory hardening', accent: '#F87171', icon: '/branding/products/memguard/icon.svg',
     headline: 'Memory protections you can inspect.',
     summary: 'A native heap hardening and diagnostics project for Windows and Linux applications.',
-    status: 'Early development', repository: 'https://github.com/k18labs/memguard', languages: ['C++20'],
+    status: '0.1.0-rc.2', repository: 'https://github.com/k18labs/memguard', languages: ['C++20', 'Rust bindings'],
     detail: 'Memguard has a cross-platform native allocator with slab, span and guarded virtual-memory paths, C ABI integrations and bounded JSON/SARIF reporting. It remains early development; thresholds are provisional and faults are not automatically classified as heap errors.',
     implemented: ['Windows/Linux virtual-memory primitives and bounded ownership metadata', '64 KiB small-object slabs and 1 MiB medium-object spans', 'C ABI, linked application launcher and Rust bindings', 'Bounded JSON/SARIF reports, stack-frame capture and emergency error output'],
-    inProgress: ['Empirical tuning of provisional pool thresholds', 'Source-line symbolization and additional platform validation', 'Tag-triggered publication workflow and remaining release gates'],
+    inProgress: ['Empirical tuning of provisional pool thresholds', 'macOS support and validation', 'Independent security review and remaining release gates'],
     architecture: 'Allocation policy routes small and medium unguarded requests to fixed-capacity pools and guarded or larger allocations to dedicated mappings. Diagnostic capture is bounded; stack frames remain raw addresses and a fault notification does not establish that the fault was caused by heap corruption.'
   },
   {
@@ -84,7 +84,7 @@ export const products: Product[] = [
     slug: 'k18-arm', name: 'k18-arm', category: 'Systems', navSummary: 'ARM64 boot project', accent: '#FB923C', icon: '/branding/products/k18-arm/icon.svg',
     headline: 'AArch64 edition, starting with its design.',
     summary: 'A separate ARM64 bare-metal system project, currently represented by architecture documentation and implementation plans.',
-    status: 'Design and planning', repository: 'https://github.com/k18labs/k18-arm', languages: ['AArch64 (planned)'],
+    status: 'Implementation planning', repository: 'https://github.com/k18labs/k18-arm', languages: ['C and AArch64 assembly (planned)'],
     detail: 'The repository currently contains design documentation and a porting plan; it does not yet contain an EFI loader or kernel implementation. The plan targets UEFI boot on QEMU virt with virtio networking.',
     implemented: ['Architecture and verification plan'],
     inProgress: ['UEFI loader and kernel foundations', 'AArch64 networking and TLS implementation', 'QEMU boot and protocol verification'],
