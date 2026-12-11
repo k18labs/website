@@ -111,9 +111,13 @@ img, svg { max-width: 100%; }
 .infrastructure-branch { stroke-width: 1.5; opacity: .88; }
 .infrastructure-junction { fill: #5550c5; stroke: #09090b; stroke-width: 2; }
 .infrastructure-source { fill: #5550c5; stroke: #c5c4ff; stroke-width: 1.5; }
-.infrastructure-project circle { fill: #111116; stroke: var(--node-accent); stroke-width: 1.5; }
+.infrastructure-project { cursor: pointer; outline: none; }
+.infrastructure-project circle { fill: #111116; stroke: var(--node-accent); stroke-width: 1.5; transition: fill .18s ease, stroke-width .18s ease; }
 .infrastructure-project image { pointer-events: none; }
-.infrastructure-project text { fill: #eeeeF2; font-family: var(--font-body); font-size: 16px; font-weight: 600; }
+.infrastructure-project text { fill: #eeeeF2; font-family: var(--font-body); font-size: 16px; font-weight: 600; transition: fill .18s ease; }
+.infrastructure-project:hover circle, .infrastructure-project:focus-visible circle { fill: var(--node-accent); stroke-width: 2.5; }
+.infrastructure-project:hover text, .infrastructure-project:focus-visible text { fill: var(--node-accent); }
+.infrastructure-project:focus-visible circle { stroke: #fff; stroke-width: 3; }
 .infrastructure-map-mobile { display: none; }
 
 .section { padding-block: 112px; }
@@ -328,8 +332,10 @@ img, svg { max-width: 100%; }
   .infrastructure-mobile-row::before { content: ''; position: absolute; top: 14px; left: -27px; width: 8px; height: 8px; border: 1px solid #09090b; border-radius: 50%; background: var(--row-accent); }
   .infrastructure-mobile-row p { margin: 0 0 5px; color: #92939f; font: 9px var(--font-mono); letter-spacing: .09em; text-transform: uppercase; }
   .infrastructure-mobile-row > div { display: flex; flex-wrap: wrap; gap: 12px 22px; }
-  .infrastructure-mobile-row > div span { display: inline-flex; align-items: center; gap: 7px; color: #e8e8ed; font-size: 12px; font-weight: 560; }
-  .infrastructure-mobile-row img { width: 22px; height: 22px; object-fit: contain; }
+  .infrastructure-mobile-row > div a { display: inline-flex; align-items: center; gap: 7px; padding: 4px 6px; margin: -4px -6px; border-radius: 6px; color: #e8e8ed; font-size: 12px; font-weight: 560; text-decoration: none; transition: color .18s ease, background-color .18s ease; }
+  .infrastructure-mobile-row a:hover, .infrastructure-mobile-row a:focus-visible { color: var(--row-accent); background: color-mix(in srgb, var(--row-accent) 14%, transparent); }
+  .infrastructure-mobile-row img { width: 22px; height: 22px; object-fit: contain; transition: filter .18s ease; }
+  .infrastructure-mobile-row a:hover img, .infrastructure-mobile-row a:focus-visible img { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--row-accent) 85%, transparent)); }
   .infrastructure-mobile-note { margin: 12px 0 0; color: #777883; font: 9px var(--font-mono); letter-spacing: .04em; }
   .hero h1 { font-size: clamp(3.25rem, 7vw, 5rem); }
   .architecture-grid { gap: 52px; }

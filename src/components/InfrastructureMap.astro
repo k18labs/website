@@ -28,11 +28,11 @@ const rows = categories.map((category, index) => ({
   </g>
   {rows.map((row) => <g class="infrastructure-map-row">
     <text class="infrastructure-category" x="174" y={row.y - 13}>{row.category.toUpperCase()}</text>
-    {row.items.map((product) => <g class="infrastructure-project">
+    {row.items.map((product) => <a class="infrastructure-project" href={`/solutions/${product.slug}/`} aria-label={`Explore ${product.name}`}>
       <circle cx={product.x} cy={row.y} r="22" style={`--node-accent:${product.accent}`} />
       <image href={product.icon} x={product.x - 13} y={row.y - 13} width="26" height="26" preserveAspectRatio="xMidYMid meet" />
       <text x={product.x} y={row.y + 36} text-anchor="middle">{product.name}</text>
-    </g>)}
+    </a>)}
   </g>)}
 </svg>
 <div class="infrastructure-map-mobile" aria-label="K18Labs projects grouped by category">
@@ -40,7 +40,7 @@ const rows = categories.map((category, index) => ({
   <div class="infrastructure-mobile-rows">
     {rows.map((row) => <div class="infrastructure-mobile-row" style={`--row-accent:${row.accent}`}>
       <p>{row.category}</p>
-      <div>{row.items.map((product) => <span><img src={product.icon} alt="" />{product.name}</span>)}</div>
+      <div>{row.items.map((product) => <a href={`/solutions/${product.slug}/`}><img src={product.icon} alt="" />{product.name}</a>)}</div>
     </div>)}
   </div>
 </div>
