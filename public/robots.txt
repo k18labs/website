@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://k18.systems/sitemap-index.xml

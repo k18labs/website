@@ -2,9 +2,18 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductRow from '../../components/ProductRow.astro';
 import { categories, products } from '../../data/products';
+const portfolioJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'K18Labs solutions',
+  description: 'Independent K18Labs projects across compute, networking, security and systems.',
+  url: new URL('/solutions/', Astro.site).href,
+  mainEntity: { '@type': 'ItemList', itemListElement: products.map((product, index) => ({ '@type': 'ListItem', position: index + 1, name: product.name, url: new URL(`/solutions/${product.slug}/`, Astro.site).href })) }
+};
 ---
-<BaseLayout title="Solutions" description="Explore K18Labs solutions across compute, networking, security and systems.">
+<BaseLayout title="Solutions" description="Explore K18Labs open infrastructure solutions for workload orchestration, virtual networking, reverse proxying, memory hardening, file integrity and compact operating systems.">
   <main id="main-content" class="page-main">
+    <script type="application/ld+json" set:html={JSON.stringify(portfolioJsonLd)} />
     <section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light">The portfolio / {String(products.length).padStart(2, '0')} projects</p><h1>Systems for the layers<br />that matter.</h1><p>Independent projects for compute, networking, security and operating systems. Each page describes current capabilities and work in progress.</p></div></section>
     <section class="section products-section"><div class="container"><div class="product-directory">{categories.map((category) => <div class="product-group"><h2>{category}</h2><div>{products.filter((product) => product.category === category).map((product) => <ProductRow product={product} />)}</div></div>)}</div></div></section>
   </main>
