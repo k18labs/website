@@ -112,11 +112,12 @@ img, svg { max-width: 100%; }
 .infrastructure-junction { fill: #5550c5; stroke: #09090b; stroke-width: 2; }
 .infrastructure-source { fill: #5550c5; stroke: #c5c4ff; stroke-width: 1.5; }
 .infrastructure-project { cursor: pointer; outline: none; }
-.infrastructure-project circle { fill: #111116; stroke: var(--node-accent); stroke-width: 1.5; transition: fill .18s ease, stroke-width .18s ease; }
+.infrastructure-project circle { fill: #111116; stroke: var(--node-accent); stroke-width: 1.5; transition: fill .42s cubic-bezier(.22, 1, .36, 1), stroke-width .28s ease, filter .42s ease; }
 .infrastructure-project image { pointer-events: none; }
-.infrastructure-project text { fill: #eeeeF2; font-family: var(--font-body); font-size: 16px; font-weight: 600; transition: fill .18s ease; }
+.infrastructure-project text { fill: #eeeeF2; font-family: var(--font-body); font-size: 16px; font-weight: 600; transition: fill .3s ease; }
 .infrastructure-project:hover circle, .infrastructure-project:focus-visible circle { fill: var(--node-accent); stroke-width: 2.5; }
-.infrastructure-project:hover text, .infrastructure-project:focus-visible text { fill: var(--node-accent); }
+.infrastructure-project:hover circle, .infrastructure-project:focus-visible circle { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--node-accent) 42%, transparent)); }
+.infrastructure-project:hover text, .infrastructure-project:focus-visible text { fill: #eeeeF2; }
 .infrastructure-project:focus-visible circle { stroke: #fff; stroke-width: 3; }
 .infrastructure-map-mobile { display: none; }
 
