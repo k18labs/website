@@ -5,5 +5,5 @@ export default defineConfig({
   output: 'static',
   site: 'https://k18.systems',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/products/') })],
 });

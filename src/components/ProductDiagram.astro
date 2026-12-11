@@ -72,7 +72,7 @@ const nodeSummary = diagram.nodes.map((node) => `${node.label}${node.detail ? ` 
     <figure class="product-diagram">
       <svg class="product-diagram-svg" viewBox={`0 0 ${diagram.width} ${diagram.height}`} role="img" aria-labelledby={`${titleId} ${descId}`}>
         <title id={titleId}>{product.name} system flow</title>
-        <desc id={descId}>{diagram.intro} Diagram nodes: {nodeSummary}.</desc>
+        <desc id={descId}>{diagram.intro} {diagram.note ? `${diagram.note} ` : ''}Diagram nodes: {nodeSummary}.</desc>
         <defs>
           <marker id={`arrow-${product.slug}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="var(--product-accent)" stroke-width="1.4" />
@@ -90,7 +90,6 @@ const nodeSummary = diagram.nodes.map((node) => `${node.label}${node.detail ? ` 
           </g>)}
         </g>
       </svg>
-      <figcaption class="sr-only">{diagram.note}</figcaption>
       <div class="product-diagram-mobile">
         {diagram.mobilePaths.map((path) => <div class="diagram-mobile-path">
           <p>{path.label}</p>

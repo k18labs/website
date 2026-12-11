@@ -12,8 +12,8 @@ const searchableProducts = products.map((product) => ({ title: product.name, det
     <details class="mobile-nav">
       <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
       <div class="mobile-panel">
-        <a href="/solutions/">All solutions</a>{products.map((product) => <a href={`/solutions/${product.slug}/`}>{product.name}</a>)}
-        <a href="/developers/">Developers</a><a href="/engineering/">Engineering</a><a href="/security/">Security</a><a href="/open-source/">Open source</a><a href="/about/">About</a><button class="search-trigger" type="button" data-open-search>Search this site</button><a class="mobile-github" href="https://github.com/k18labs" target="_blank" rel="noreferrer" aria-label="K18Labs source on GitHub"><GithubIcon />K18Labs source</a>
+        <a href="/solutions/">Solutions</a><a href="/developers/">Developers</a><a href="/engineering/">Engineering</a><a href="/security/">Security</a><a href="/open-source/">Open source</a><a href="/about/">About</a><button class="search-trigger" type="button" data-open-search>Search this site</button><a class="mobile-github" href="https://github.com/k18labs" target="_blank" rel="noreferrer" aria-label="K18Labs source on GitHub"><GithubIcon />K18Labs source</a>
+        <p class="mobile-nav-label">Projects</p>{products.map((product) => <a href={`/solutions/${product.slug}/`}>{product.name}</a>)}
       </div>
     </details>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">

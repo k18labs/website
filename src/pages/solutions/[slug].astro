@@ -15,20 +15,17 @@ const related = products.filter((item) => item.category === product.category && 
 const diagram = productFlows[product.slug];
 const productJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
+  '@type': product.slug === 'nucleus' || product.slug === 'k18-arm' ? 'CreativeWork' : 'SoftwareSourceCode',
   name: product.name,
-  applicationCategory: `${product.category} software`,
-  operatingSystem: product.slug === 'vnet' || product.slug === 'k18' ? 'Linux' : 'Cross-platform',
   description: product.seoDescription ?? product.summary,
   url: new URL(`/solutions/${product.slug}/`, Astro.site).href,
-  codeRepository: product.repository,
-  image: new URL(product.icon, Astro.site).href,
+  ...(product.slug !== 'nucleus' && product.slug !== 'k18-arm' ? { codeRepository: product.repository } : {}),
   publisher: { '@type': 'Organization', name: 'K18Labs', url: Astro.site?.href },
-  isAccessibleForFree: true,
-  license: 'https://www.apache.org/licenses/LICENSE-2.0'
+  ...(product.licenseStatus?.startsWith('Apache') ? { license: 'https://www.apache.org/licenses/LICENSE-2.0' } : {})
 };
+const productTitle = product.name === 'vNET' ? 'vNET — Virtual Networking' : product.name === 'k18-arm' ? 'k18-arm — ARM64 Systems' : `${product.name} — ${product.category}`;
 ---
-<BaseLayout title={`${product.name} — ${product.category}`} description={product.seoDescription ?? product.summary} type="article" image={product.icon}>
+<BaseLayout title={productTitle} description={product.seoDescription ?? product.summary} type="article" image="/branding/organization/share-card.png">
   <main id="main-content" class="product-page" style={`--product-accent: ${product.accent}`}>
     <script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
     <section class="product-hero dark-section"><div class="container">

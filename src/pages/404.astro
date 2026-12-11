@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Page not found" description="The page you are looking for could not be found.">
+<BaseLayout title="Page not found" description="The page you are looking for could not be found." noindex={true}>
   <main id="main-content" class="not-found"><div class="container"><p class="eyebrow eyebrow-light">404 / Not found</p><h1>This route<br /><span>does not exist.</span></h1><p>Try the solutions directory or return to the home page.</p><div class="hero-actions"><a class="button button-dark" href="/solutions/">Browse solutions</a><a class="text-link dark-link" href="/">Back to home</a></div></div></main>
 </BaseLayout>
