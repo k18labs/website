@@ -5,7 +5,8 @@ export type Product = {
   category: ProductCategory;
   navSummary: string;
   accent: string;
-  icon: string;
+  iconLight: string;
+  iconDark: string;
   headline: string;
   summary: string;
   seoDescription?: string;
@@ -25,7 +26,7 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    slug: 'atomik', name: 'atomik', category: 'Compute', navSummary: 'Compute orchestration', accent: '#4ADE80', icon: '/branding/products/atomik/icon.svg', licenseStatus: 'Apache-2.0 license file present',
+    slug: 'atomik', name: 'atomik', category: 'Compute', navSummary: 'Compute orchestration', accent: '#4ADE80', iconLight: '/branding/products/atomik/icon-light.svg', iconDark: '/branding/products/atomik/icon-dark.svg', licenseStatus: 'Apache-2.0 license file present',
     headline: 'Workload orchestration, built from first principles.',
     summary: 'An experimental Go orchestrator for trusted Linux processes, optional OCI containers, and WASI Preview 1 workloads.',
     seoDescription: 'Explore atomik, K18Labs’ experimental Linux orchestrator for native processes and optional OCI or WASI Preview 1 workloads. Distributed operation remains gated.',
@@ -38,7 +39,7 @@ export const products: Product[] = [
     developer: { prerequisites: ['Go version from go.mod; Linux for Linux-specific runtime and namespace paths.'], setup: ['Clone the repository and run `go mod download`.', 'Start local daemon with `go run ./cmd/atomikd standalone` after initializing credentials.'], checks: ['Run `go test ./...`.', 'Run `go vet ./...` before submitting changes.'], docs: ['README.md', 'DESIGN.md', 'docs/README.md', 'docs/CONFIGURATION.md', 'docs/OPERATIONS.md', 'docs/TROUBLESHOOTING.md', 'CONTRIBUTING.md', 'docs/runbooks/linux-bond-provider.md'] }
   },
   {
-    slug: 'vnet', name: 'vNET', category: 'Networking', navSummary: 'Virtual networking', accent: '#3B82F6', icon: '/branding/products/vNET/icon.svg', licenseStatus: 'Apache-2.0 license file present',
+    slug: 'vnet', name: 'vNET', category: 'Networking', navSummary: 'Virtual networking', accent: '#3B82F6', iconLight: '/branding/products/vNET/icon-light.svg', iconDark: '/branding/products/vNET/icon-dark.svg', licenseStatus: 'Apache-2.0 license file present',
     headline: 'Virtual networks with clear boundaries.',
     summary: 'A Rust networking platform for isolated Linux networks, programmable routing and default-deny policy.',
     seoDescription: 'Explore vNET, K18Labs’ Linux networking platform with isolated namespaces, default-deny firewall rules, local DNS, and cross-host networking in progress.',
@@ -51,7 +52,7 @@ export const products: Product[] = [
     developer: { prerequisites: ['Rust 1.88+.', 'Linux networking tools and privileges for dataplane tests; Windows supports control-plane compilation only.'], setup: ['Clone and enter the repository.', 'Run `cargo build --workspace`.'], checks: ['Run `cargo test --workspace`.', 'Use Linux with required capabilities for namespace and nftables integration checks.'], docs: ['README.md', 'DESIGN.md', 'docs/README.md', 'docs/API.md', 'docs/CONFIGURATION.md', 'docs/OPERATIONS.md', 'docs/DEVELOPMENT.md', 'docs/IMPLEMENTATION_STATUS.md', 'docs/TROUBLESHOOTING.md'] }
   },
   {
-    slug: 'relay', name: 'relay', category: 'Networking', navSummary: 'Reverse proxy', accent: '#2DD4BF', icon: '/branding/products/relay/icon.svg', licenseStatus: 'Apache-2.0 license file present',
+    slug: 'relay', name: 'relay', category: 'Networking', navSummary: 'Reverse proxy', accent: '#2DD4BF', iconLight: '/branding/products/relay/icon-light.svg', iconDark: '/branding/products/relay/icon-dark.svg', licenseStatus: 'Apache-2.0 license file present',
     headline: 'A reverse proxy with explicit limits.',
     summary: 'A lightweight Rust proxy for HTTP/1.1, HTTP/2 and HTTP/3 traffic routed to configured upstreams.',
     seoDescription: 'Explore relay, K18Labs’ Rust reverse proxy for HTTP/1.1, HTTP/2 and HTTP/3 with configured upstream routing and bounded request handling.',
@@ -64,7 +65,7 @@ export const products: Product[] = [
     developer: { prerequisites: ['Rust pinned toolchain in rust-toolchain.toml.'], setup: ['Clone the repository and inspect relay.example.toml.', 'Run `cargo build --locked`.'], checks: ['Run `cargo test --locked`.', 'Run `cargo run -- check --config relay.example.toml`.'], docs: ['README.md', 'docs/README.md', 'docs/CONFIGURATION.md', 'docs/PROTOCOL_SUPPORT.md', 'docs/TESTING.md', 'docs/TROUBLESHOOTING.md', 'CONTRIBUTING.md'] }
   },
   {
-    slug: 'memguard', name: 'memguard', category: 'Security', navSummary: 'Memory hardening', accent: '#F87171', icon: '/branding/products/memguard/icon.svg', licenseStatus: 'Apache-2.0 license file present',
+    slug: 'memguard', name: 'memguard', category: 'Security', navSummary: 'Memory hardening', accent: '#F87171', iconLight: '/branding/products/memguard/icon-light.svg', iconDark: '/branding/products/memguard/icon-dark.svg', licenseStatus: 'Apache-2.0 license file present',
     headline: 'Memory protections you can inspect.',
     summary: 'A native heap hardening and diagnostics project for Windows and Linux applications.',
     seoDescription: 'Explore memguard, K18Labs’ native heap hardening and diagnostics toolkit for Windows and Linux, now at the 0.1.0 release candidate stage.',
@@ -77,7 +78,7 @@ export const products: Product[] = [
     developer: { prerequisites: ['CMake 3.25+, Ninja, C++20 compiler; Rust toolchain for Rust bindings.'], setup: ['Configure with `cmake --preset debug`.', 'Build with `cmake --build --preset debug`.'], checks: ['Run `ctest --preset debug`.', 'See docs/fuzzing.md for Linux/Clang fuzzing and the platform support matrix.'], docs: ['README.md', 'DESIGN.md', 'docs/README.md', 'docs/INSTALLATION.md', 'docs/CONFIGURATION.md', 'docs/OPERATIONS.md', 'docs/api/c-abi.md', 'docs/api/cpp.md', 'docs/fuzzing.md', 'docs/platform/support-matrix.md', 'CONTRIBUTING.md'] }
   },
   {
-    slug: 'seal', name: 'seal', category: 'Security', navSummary: 'Integrity and signing', accent: '#A78BFA', icon: '/branding/products/seal/icon.svg', licenseStatus: 'Apache-2.0 license file present',
+    slug: 'seal', name: 'seal', category: 'Security', navSummary: 'Integrity and signing', accent: '#A78BFA', iconLight: '/branding/products/seal/icon-light.svg', iconDark: '/branding/products/seal/icon-dark.svg', licenseStatus: 'Apache-2.0 license file present',
     headline: 'Make integrity checks part of the workflow.',
     summary: 'An offline-first Rust tool for hashing, signing and verifying files and directory manifests.',
     seoDescription: 'Explore seal, K18Labs’ offline Rust tool for file hashing, encrypted-key signing, directory manifests and signature verification.',
@@ -90,7 +91,7 @@ export const products: Product[] = [
     developer: { prerequisites: ['Rust toolchain in rust-toolchain.toml.'], setup: ['Clone the repository.', 'Build with `cargo build --release --locked`.'], checks: ['Run `cargo test --locked`.', 'Use `cargo build --no-default-features --locked` to check the no-BLAKE3 build.'], docs: ['README.md', 'docs/README.md', 'docs/INSTALLATION.md', 'docs/CLI.md', 'docs/TESTING.md', 'CONTRIBUTING.md'] }
   },
   {
-    slug: 'k18', name: 'k18', category: 'Systems', navSummary: 'x86-64 operating system', accent: '#FB923C', icon: '/branding/products/k18/icon.svg', licenseStatus: 'Apache-2.0 license file present',
+    slug: 'k18', name: 'k18', category: 'Systems', navSummary: 'x86-64 operating system', accent: '#FB923C', iconLight: '/branding/products/k18/icon-light.svg', iconDark: '/branding/products/k18/icon-dark.svg', licenseStatus: 'Apache-2.0 license file present',
     headline: 'A tiny operating system for static sites.',
     summary: 'A 15 KB x86-64 system that boots in BIOS, UEFI or GRUB and serves bundled static files over HTTPS.',
     seoDescription: 'Explore k18, K18Labs’ compact x86-64 operating system that boots from BIOS, UEFI or GRUB and serves static websites over HTTPS.',
@@ -103,7 +104,7 @@ export const products: Product[] = [
     developer: { prerequisites: ['Linux development environment with GNU make, assembler/toolchain, QEMU and required crypto test dependencies.'], setup: ['Clone and inspect CLAUDE.md and docs/ before changing low-level code.', 'Run `make` to build the default image.'], checks: ['Run `make test` for core crypto tests.', 'Run `./measure.sh` and `tools/suite.sh` for QEMU and regression coverage; optional external suites are documented in README.'], docs: ['README.md', 'CLAUDE.md', 'docs/README.md', 'docs/server.md', 'bench/README.md'] }
   },
   {
-    slug: 'k18-arm', name: 'k18-arm', category: 'Systems', navSummary: 'ARM64 boot project', accent: '#FB923C', icon: '/branding/products/k18-arm/icon.svg', licenseStatus: 'No license file in repository',
+    slug: 'k18-arm', name: 'k18-arm', category: 'Systems', navSummary: 'ARM64 boot project', accent: '#FB923C', iconLight: '/branding/products/k18-arm/icon-light.svg', iconDark: '/branding/products/k18-arm/icon-dark.svg', licenseStatus: 'No license file in repository',
     headline: 'AArch64 edition, starting with its design.',
     summary: 'A separate ARM64 bare-metal system project, currently represented by architecture documentation and implementation plans.',
     seoDescription: 'Explore the K18Labs ARM64 bare-metal system project, with UEFI, virtio networking and static HTTPS serving currently in the design and planning stage.',
@@ -116,7 +117,7 @@ export const products: Product[] = [
     developer: { prerequisites: ['No toolchain is required to review the current design-only checkout.'], setup: ['Clone the repository and read docs/README.md.'], checks: ['There is no current build or automated test suite.', 'When source returns, add reproducible build and verification instructions with the code.'], docs: ['docs/README.md', 'docs/USAGE.md', 'docs/architecture.md', 'docs/superpowers/plans/2026-12-01-aarch64-port.md'] }
   },
   {
-    slug: 'nucleus', name: 'nucleus', category: 'Systems', navSummary: 'Self-hosted backend platform', accent: '#EAB308', icon: '/branding/products/nucleus/icon.svg', licenseStatus: 'Apache-2.0 license file present',
+    slug: 'nucleus', name: 'nucleus', category: 'Systems', navSummary: 'Self-hosted backend platform', accent: '#EAB308', iconLight: '/branding/products/nucleus/icon-light.svg', iconDark: '/branding/products/nucleus/icon-dark.svg', licenseStatus: 'Apache-2.0 license file present',
     headline: 'A self-hosted backend, designed around clear boundaries.',
     summary: 'A proposed Go platform for authentication, structured data, object storage, realtime events, isolated functions, durable queues and secrets.',
     seoDescription: 'Explore nucleus, K18Labs’ proposed self-hosted Go backend platform. The repository currently contains a design draft, not an implementation.',

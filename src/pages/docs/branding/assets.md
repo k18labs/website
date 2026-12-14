@@ -14,7 +14,7 @@ repository: https://github.com/k18labs/branding
 - `guidelines/` contains color, typography, logo, web, naming, and general usage rules.
 - `templates/` contains GitHub, social, and presentation starter material.
 
-The website vendors these assets from a pinned repository revision recorded in [`/branding/ASSET-SOURCE.txt`](/branding/ASSET-SOURCE.txt). Update the record when refreshing the files.
+The website vendors these assets from a pinned repository revision recorded in [`/branding/ASSET-SOURCE.txt`](/branding/ASSET-SOURCE.txt). Update the record when refreshing the files. For each project, the site also provides `icon-light.svg` and `icon-dark.svg` derivatives so the official geometry remains legible on both light and dark sections. The original `icon.svg` remains the source mark.
 
 ## Select a mark
 
@@ -26,6 +26,6 @@ k18-arm shares the k18 visual identity. Keep that relationship explicit in prese
 
 ## Tokens and rendering
 
-Consume `tokens/colors.json` or the CSS token file rather than copying guessed hex values. Preserve SVG `viewBox`, use intrinsic sizing or `object-fit: contain`, and render at the intended size. Verify exports for font fallback behavior where SVG wordmarks include text. Preview light and dark contexts because a symbol optimized for a dark field may lose contrast on white.
+Consume `tokens/colors.json` or the CSS token file rather than copying guessed hex values. Preserve SVG `viewBox`, use intrinsic sizing or `object-fit: contain`, and render at the intended size. Verify exports for font fallback behavior where SVG wordmarks include text. Use the light icon derivative on light surfaces and the dark icon derivative on dark surfaces; both preserve each official mark's geometry and project accent color.
 
 See the repository [asset notes](https://github.com/k18labs/branding/tree/main/products) and [token directory](https://github.com/k18labs/branding/tree/main/tokens) for exact files.

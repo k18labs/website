@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 210 210" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">atomik by K18Labs</title>
+  <desc id="desc">Balanced hexagonal outline enclosing two symmetric atomic orbits and a circular green core.</desc>
+  <g fill="none" stroke="#EDEDED" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M105 17 L181 61 V149 L105 193 L29 149 V61 Z"/>
+    <ellipse cx="105" cy="105" rx="70" ry="25" transform="rotate(45 105 105)"/>
+    <ellipse cx="105" cy="105" rx="70" ry="25" transform="rotate(-45 105 105)"/>
+  </g>
+  <circle cx="105" cy="105" r="11" fill="#4ADE80"/>
+</svg>
