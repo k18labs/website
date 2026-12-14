@@ -1,0 +1,67 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { products } from '../data/products';
+interface Props { title?: string; description?: string; project?: string; repository?: string; headings?: { depth: number; slug: string; text: string }[]; filePath?: string; frontmatter?: { title?: string; description?: string; project?: string; repository?: string; headings?: { depth: number; slug: string; text: string }[]; filePath?: string }; }
+const pageMeta = Astro.props.frontmatter ?? Astro.props;
+const project = pageMeta.project ?? 'branding';
+const title = pageMeta.title ?? `${project} Documentation`;
+const description = pageMeta.description ?? `K18Labs ${project} project documentation.`;
+const repository = pageMeta.repository ?? 'https://github.com/k18labs/branding';
+const filePath = pageMeta.filePath ?? `src/pages/docs/${project}/${(Astro.url.pathname.split('/').filter(Boolean)[2] ?? 'index')}.md`;
+const current = products.find((item) => item.slug === project);
+const topicDocs: Record<string, { slug: string; title: string }[]> = {
+  atomik: [{ slug: 'quickstart', title: 'Quickstart' }, { slug: 'configuration', title: 'Configuration' }, { slug: 'operations', title: 'Operations' }, { slug: 'security', title: 'Security boundaries' }, { slug: 'development', title: 'Development' }],
+  vnet: [{ slug: 'quickstart', title: 'Quickstart' }, { slug: 'configuration', title: 'Configuration' }, { slug: 'operations', title: 'Operations' }, { slug: 'security', title: 'Security boundaries' }, { slug: 'development', title: 'Development' }],
+  relay: [{ slug: 'quickstart', title: 'Quickstart' }, { slug: 'configuration', title: 'Configuration' }, { slug: 'operations', title: 'Operations' }, { slug: 'security', title: 'Security boundaries' }, { slug: 'development', title: 'Development' }],
+  memguard: [{ slug: 'quickstart', title: 'Quickstart' }, { slug: 'configuration', title: 'Configuration' }, { slug: 'operations', title: 'Diagnostics' }, { slug: 'security', title: 'Security boundaries' }, { slug: 'development', title: 'Development' }],
+  seal: [{ slug: 'quickstart', title: 'Quickstart' }, { slug: 'key-management', title: 'Key management' }, { slug: 'manifests', title: 'Directory manifests' }, { slug: 'automation', title: 'Automation' }, { slug: 'development', title: 'Development' }],
+  k18: [{ slug: 'quickstart', title: 'Quickstart' }, { slug: 'publishing', title: 'Publishing' }, { slug: 'operations', title: 'Operations' }, { slug: 'security', title: 'Security boundaries' }, { slug: 'development', title: 'Development' }],
+  'k18-arm': [{ slug: 'architecture', title: 'Architecture' }, { slug: 'status', title: 'Current status' }, { slug: 'contributing', title: 'Contributing' }],
+  nucleus: [{ slug: 'architecture', title: 'Architecture proposal' }, { slug: 'evaluation', title: 'Evaluation guide' }, { slug: 'contributing', title: 'Design contributions' }],
+  branding: [{ slug: 'assets', title: 'Asset catalog' }, { slug: 'web', title: 'Web integration' }, { slug: 'rights', title: 'Rights and naming' }, { slug: 'contributing', title: 'Validation and contribution' }]
+};
+const pathParts = Astro.url.pathname.split('/').filter(Boolean);
+const activeTopic = pathParts[2] ?? 'index';
+const headings = pageMeta.headings ?? Astro.props.headings ?? [];
+---
+<BaseLayout title={`${title} — Docs`} description={description} type="article">
+  <main id="main-content" class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <a class="docs-home-link" href="/docs/">Documentation <span>K18Labs / Field guides</span></a>
+      <details class="docs-nav-disclosure" open>
+        <summary><span>Browse documentation</span><span class="docs-current-project">{current?.name ?? 'Branding'}</span></summary>
+        <div class="docs-nav-content">
+          <p class="eyebrow eyebrow-light">Projects</p>
+          <div class="docs-nav-projects">
+            {products.map((item) => <div class:list={['docs-nav-project', { active: item.slug === project }]}><a class:list={['docs-project-link', { active: item.slug === project }]} href={`/docs/${item.slug}/`}>{item.name}<span>{item.status}</span></a>{item.slug === project && <nav class="docs-topic-links" aria-label={`${item.name} documentation pages`}><a class:list={{ active: activeTopic === 'index' }} href={`/docs/${item.slug}/`}>Overview</a>{(topicDocs[item.slug] ?? []).map((doc) => <a class:list={{ active: activeTopic === doc.slug }} href={`/docs/${item.slug}/${doc.slug}/`}>{doc.title}</a>)}</nav>}</div>)}
+            <div class:list={['docs-nav-project', { active: project === 'branding' }]}><a class:list={['docs-project-link', { active: project === 'branding' }]} href="/docs/branding/">Branding<span>Shared design system</span></a>{project === 'branding' && <nav class="docs-topic-links" aria-label="Branding documentation pages"><a class:list={{ active: activeTopic === 'index' }} href="/docs/branding/">Overview</a>{topicDocs.branding.map((doc) => <a class:list={{ active: activeTopic === doc.slug }} href={`/docs/branding/${doc.slug}/`}>{doc.title}</a>)}</nav>}</div>
+          </div>
+          {current && <a class="docs-sidebar-source" href={current.repository} target="_blank" rel="noreferrer">Source repository ↗</a>}
+          {project === 'branding' && <a class="docs-sidebar-source" href={repository} target="_blank" rel="noreferrer">Source repository ↗</a>}
+        </div>
+      </details>
+    </aside>
+    <article class:list={['docs-article', { 'docs-overview': activeTopic === 'index' }]}>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/docs/">Docs</a><span aria-hidden="true">/</span><a href={`/docs/${project}/`}>{current?.name ?? 'Branding'}</a>{activeTopic !== 'index' && <><span aria-hidden="true">/</span><span aria-current="page">{title.replace(`${current?.name ?? 'K18Labs branding'} `, '')}</span></>}</nav>
+      <header class="docs-page-header"><p class="eyebrow eyebrow-light">{current?.category ?? 'Shared resources'} <span aria-hidden="true">/</span> Documentation</p><div class="docs-title-row"><h1>{title}</h1><button class="docs-copy-link" type="button" data-copy-page>Copy link</button></div><p>{description}</p></header>
+      {headings.some((heading) => heading.depth === 2) && <nav class="docs-inline-toc" aria-label="On this page"><details><summary>On this page <span>{headings.filter((heading) => heading.depth === 2).length} sections</span></summary><div>{headings.filter((heading) => heading.depth === 2 || heading.depth === 3).map((heading) => <a class:list={{ 'docs-outline-nested': heading.depth === 3 }} href={`#${heading.slug}`}>{heading.text}</a>)}</div></details></nav>}
+      <slot />
+      <footer class="docs-source-footer"><span>Source of truth: project repository. Last reviewed against current docs.</span><nav aria-label="Documentation links"><a href={`https://github.com/k18labs/website/edit/main/${filePath}`} target="_blank" rel="noreferrer">Edit this page ↗</a><a href={repository} target="_blank" rel="noreferrer">Project source ↗</a></nav></footer>
+    </article>
+  </main>
+</BaseLayout>
+<script>
+  const docsNavigation = document.querySelector<HTMLDetailsElement>('.docs-nav-disclosure');
+  const mobileDocsNavigation = window.matchMedia('(max-width: 700px)');
+  const syncDocsNavigation = () => { if (docsNavigation) docsNavigation.open = !mobileDocsNavigation.matches; };
+  syncDocsNavigation();
+  mobileDocsNavigation.addEventListener('change', syncDocsNavigation);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-page]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(window.location.href);
+      button.textContent = 'Link copied';
+      window.setTimeout(() => { button.textContent = 'Copy page'; }, 1800);
+    });
+  });
+</script>
