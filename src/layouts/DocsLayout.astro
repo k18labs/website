@@ -46,7 +46,7 @@ const headings = pageMeta.headings ?? Astro.props.headings ?? [];
       <header class="docs-page-header"><p class="eyebrow eyebrow-light">{current?.category ?? 'Shared resources'} <span aria-hidden="true">/</span> Documentation</p><div class="docs-title-row"><h1>{title}</h1><button class="docs-copy-link" type="button" data-copy-page>Copy link</button></div><p>{description}</p></header>
       {headings.some((heading) => heading.depth === 2) && <nav class="docs-inline-toc" aria-label="On this page"><details><summary>On this page <span>{headings.filter((heading) => heading.depth === 2).length} sections</span></summary><div>{headings.filter((heading) => heading.depth === 2 || heading.depth === 3).map((heading) => <a class:list={{ 'docs-outline-nested': heading.depth === 3 }} href={`#${heading.slug}`}>{heading.text}</a>)}</div></details></nav>}
       <slot />
-      <footer class="docs-source-footer"><span>Source of truth: project repository. Last reviewed against current docs.</span><nav aria-label="Documentation links"><a href={`https://github.com/k18labs/website/edit/main/${filePath}`} target="_blank" rel="noreferrer">Edit this page ↗</a><a href={repository} target="_blank" rel="noreferrer">Project source ↗</a></nav></footer>
+      <footer class="docs-source-footer"><span>For current commands and behavior, check the project repository.</span><nav aria-label="Documentation links"><a href={`https://github.com/k18labs/website/edit/main/${filePath}`} target="_blank" rel="noreferrer">Edit this page ↗</a><a href={repository} target="_blank" rel="noreferrer">Project source ↗</a></nav></footer>
     </article>
   </main>
 </BaseLayout>

@@ -1,0 +1,29 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Branding Asset Catalog
+project: branding
+description: Locate organization and product icons, wordmarks, banners, and design tokens in the K18Labs brand repository.
+repository: https://github.com/k18labs/branding
+---
+
+## Repository map
+
+- `organization/` contains the organization symbol, light/dark logo variants, wordmarks, banner, and favicon.
+- `products/<slug>/` contains product icon, wordmark, banner, and a short product-specific asset note.
+- `tokens/` contains machine-readable color and typography tokens plus CSS variables.
+- `guidelines/` contains color, typography, logo, web, naming, and general usage rules.
+- `templates/` contains GitHub, social, and presentation starter material.
+
+## Select a mark
+
+Use a product mark only when naming that product; use the organization wordmark when representing K18Labs as a whole. Choose the wordmark when the canonical product name needs to be visible. The icon is a symbol, not a typographic substitute. Product icons are designed with a particular geometry and background context; don't apply a forced width/height ratio or filters that distort them.
+
+## Product inheritance
+
+k18-arm shares the k18 visual identity. Keep that relationship explicit in presentation; don't imply that the two repositories have the same implementation or support status. Project logos are not evidence that a project is released, supported, or certified.
+
+## Tokens and rendering
+
+Consume `tokens/colors.json` or the CSS token file rather than copying guessed hex values. Preserve SVG `viewBox`, use intrinsic sizing or `object-fit: contain`, and render at the intended size. Verify exports for font fallback behavior where SVG wordmarks include text. Preview light and dark contexts because a symbol optimized for a dark field may lose contrast on white.
+
+See the repository [asset notes](https://github.com/k18labs/branding/tree/main/products) and [token directory](https://github.com/k18labs/branding/tree/main/tokens) for exact files.
