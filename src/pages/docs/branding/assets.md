@@ -9,7 +9,7 @@ repository: https://github.com/k18labs/branding
 ## Repository map
 
 - `organization/` contains the organization symbol, light/dark logo variants, wordmarks, banner, and favicon.
-- `products/<slug>/` contains product icon, wordmark, banner, and a short product-specific asset note.
+- `products/<slug>/` contains icon, wordmark, banner, and an asset note for atomik, k18, k18-arm, memguard, relay, seal, and vNET. nucleus is a website solution but does not yet have an asset directory in this repository.
 - `tokens/` contains machine-readable color and typography tokens plus CSS variables.
 - `guidelines/` contains color, typography, logo, web, naming, and general usage rules.
 - `templates/` contains GitHub, social, and presentation starter material.

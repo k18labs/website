@@ -6,6 +6,7 @@ const { product, diagram } = Astro.props as { product: Product; diagram: Product
 const headingId = `diagram-heading-${product.slug}`;
 const titleId = `diagram-svg-title-${product.slug}`;
 const descId = `diagram-desc-${product.slug}`;
+const liveId = `diagram-live-${product.slug}`;
 const nodeWidth = 200;
 const nodeHeight = 82;
 const nodesById = new Map(diagram.nodes.map((node) => [node.id, node]));
@@ -69,8 +70,8 @@ const nodeSummary = diagram.nodes.map((node) => `${node.label}${node.detail ? ` 
       <div><p class="eyebrow">How it works</p><h2 id={headingId}>How {product.name} works</h2></div>
       <p>{diagram.intro}</p>
     </div>
-    <figure class="product-diagram">
-      <svg class="product-diagram-svg" viewBox={`0 0 ${diagram.width} ${diagram.height}`} role="img" aria-labelledby={`${titleId} ${descId}`}>
+    <figure class="product-diagram" data-product-diagram>
+      <svg class="product-diagram-svg" viewBox={`0 0 ${diagram.width} ${diagram.height}`} role="group" aria-labelledby={`${titleId} ${descId}`} aria-describedby={liveId}>
         <title id={titleId}>{product.name} system flow</title>
         <desc id={descId}>{diagram.intro} {diagram.note ? `${diagram.note} ` : ''}Diagram nodes: {nodeSummary}.</desc>
         <defs>
@@ -80,10 +81,10 @@ const nodeSummary = diagram.nodes.map((node) => `${node.label}${node.detail ? ` 
         </defs>
         {diagram.lanes?.map((lane) => <text class="diagram-lane" x={lane.x} y={lane.y}>{lane.label}</text>)}
         <g class="diagram-edges" aria-hidden="true">
-          {diagram.edges.map((edge) => <path d={edgePath(edge.from, edge.to)} marker-end={`url(#arrow-${product.slug})`} />)}
+          {diagram.edges.map((edge) => <path data-from={edge.from} data-to={edge.to} d={edgePath(edge.from, edge.to)} marker-end={`url(#arrow-${product.slug})`} />)}
         </g>
         <g class="diagram-nodes">
-          {positionedNodes.map((node) => <g class="diagram-node" data-status={node.status ?? 'implemented'} transform={`translate(${node.x}, ${node.y})`}>
+          {positionedNodes.map((node) => <g class="diagram-node" data-node-id={node.id} data-status={node.status ?? 'implemented'} role="button" tabindex="0" aria-label={`${node.label}${node.detail ? `: ${node.detail}` : ''}`} aria-pressed="false" transform={`translate(${node.x}, ${node.y})`}>
             <rect width={nodeWidth} height={nodeHeight} rx="9" />
             <text class="diagram-node-label" x={nodeWidth / 2} y={node.labelY}>{node.labelLines.map((line, index) => <tspan x={nodeWidth / 2} dy={index === 0 ? 0 : 16}>{line}</tspan>)}</text>
             {node.detailLines.length > 0 && <text class="diagram-node-detail" x={nodeWidth / 2} y={node.detailY}>{node.detailLines.map((line, index) => <tspan x={nodeWidth / 2} dy={index === 0 ? 0 : 13}>{line}</tspan>)}</text>}
@@ -93,9 +94,69 @@ const nodeSummary = diagram.nodes.map((node) => `${node.label}${node.detail ? ` 
       <div class="product-diagram-mobile">
         {diagram.mobilePaths.map((path) => <div class="diagram-mobile-path">
           <p>{path.label}</p>
-          <ol>{path.nodes.map((node) => <li>{node}</li>)}</ol>
+          <ol>{path.nodes.map((node, index) => <li><button type="button" class="diagram-mobile-step" data-mobile-step={node} aria-pressed="false"><span class="diagram-mobile-number">{String(index + 1).padStart(2, '0')}</span><span>{node}</span></button></li>)}</ol>
         </div>)}
       </div>
+      <p class="diagram-live" id={liveId} aria-live="polite" aria-atomic="true">Select a step to trace its connections.</p>
     </figure>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-product-diagram]:not([data-enhanced])').forEach((figure) => {
+    figure.dataset.enhanced = 'true';
+    const nodes = [...figure.querySelectorAll<SVGGElement>('.diagram-node')];
+    const edges = [...figure.querySelectorAll<SVGPathElement>('.diagram-edges path')];
+    const live = figure.querySelector<HTMLElement>('.diagram-live');
+    const mobileSteps = [...figure.querySelectorAll<HTMLButtonElement>('[data-mobile-step]')];
+    const nodeInfo = new Map(nodes.map((node) => [node.dataset.nodeId!, node.getAttribute('aria-label') ?? '']));
+    const reset = () => {
+      figure.removeAttribute('data-selection');
+      nodes.forEach((node) => node.setAttribute('aria-pressed', 'false'));
+      edges.forEach((edge) => edge.classList.remove('is-active'));
+      mobileSteps.forEach((step) => step.setAttribute('aria-pressed', 'false'));
+      if (live) live.textContent = 'Select a step to trace its connections.';
+    };
+    const selectNode = (node: SVGGElement) => {
+      const id = node.dataset.nodeId!;
+      const connected = new Set([id]);
+      edges.forEach((edge) => {
+        const from = edge.dataset.from!;
+        const to = edge.dataset.to!;
+        const active = from === id || to === id;
+        edge.classList.toggle('is-active', active);
+        if (active) { connected.add(from); connected.add(to); }
+      });
+      figure.dataset.selection = 'active';
+      nodes.forEach((item) => {
+        item.classList.toggle('is-selected', item === node);
+        item.classList.toggle('is-connected', connected.has(item.dataset.nodeId!));
+        item.setAttribute('aria-pressed', String(item === node));
+      });
+      mobileSteps.forEach((step) => step.setAttribute('aria-pressed', 'false'));
+      if (live) live.textContent = `${nodeInfo.get(id)}. Connected steps are highlighted.`;
+    };
+    nodes.forEach((node) => {
+      node.addEventListener('click', () => selectNode(node));
+      node.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectNode(node); }
+        if (event.key === 'Escape') reset();
+      });
+    });
+    mobileSteps.forEach((step) => step.addEventListener('click', () => {
+      mobileSteps.forEach((item) => item.setAttribute('aria-pressed', String(item === step)));
+      const value = step.dataset.mobileStep?.toLowerCase() ?? '';
+      const match = nodes.find((node) => {
+        const label = (nodeInfo.get(node.dataset.nodeId!) ?? '').split(':')[0].toLowerCase();
+        return value === label || (label.length > 4 && value.includes(label));
+      });
+      if (match) {
+        selectNode(match);
+        step.setAttribute('aria-pressed', 'true');
+        if (live) live.textContent = `${step.textContent?.trim()}. This step is in the ${step.closest('.diagram-mobile-path')?.querySelector('p')?.textContent?.toLowerCase() ?? 'product'} flow.`;
+      } else if (live) {
+        live.textContent = `${step.textContent?.trim()}. This is a step in the ${step.closest('.diagram-mobile-path')?.querySelector('p')?.textContent?.toLowerCase() ?? 'product'} flow.`;
+      }
+    }));
+  });
+</script>

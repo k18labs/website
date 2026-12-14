@@ -50,6 +50,16 @@ atomik deploy service.toml
 
 Validation does not override daemon admission. The daemon rechecks runtime capabilities and artifact bytes before launch. Native executables are trusted host programs and run as the daemon account.
 
+## Run a WASI Preview 1 module
+
+Atomik also supports WASI Preview 1 modules in the standalone daemon. Import a `.wasm` artifact and use the path and SHA-256 digest printed by the command:
+
+```sh
+atomik artifact import --data-dir /var/lib/atomik ./program.wasm
+```
+
+Start from `examples/wasm.toml`, replace its example artifact path and digest with the import output, and set `[resources.limits].memory_bytes` to the guest's required memory ceiling. WASI runs inside the daemon process and has no host-directory or network access; supported capabilities are limited to WASI Preview 1.
+
 ## Confirm state
 
 ```sh

@@ -224,6 +224,20 @@ img, svg { max-width: 100%; }
 .diagram-node[data-status="planned"] rect, .diagram-node[data-status="design"] rect { stroke: var(--product-accent); stroke-dasharray: 5 4; }
 .diagram-node-label { fill: #19191e; font: 13px var(--font-body); font-weight: 580; text-anchor: middle; }
 .diagram-node-detail { fill: #62626d; font: 10.5px var(--font-body); text-anchor: middle; }
+.diagram-node { cursor: pointer; outline: none; }
+.diagram-node rect { transition: fill .2s ease, stroke .2s ease, stroke-width .2s ease, opacity .2s ease; }
+.diagram-node:hover rect, .diagram-node:focus-visible rect, .diagram-node.is-selected rect { fill: color-mix(in srgb, var(--product-accent) 12%, #fafafa); stroke: var(--product-accent); stroke-width: 2; }
+.diagram-node:focus-visible rect { stroke-dasharray: 4 3; }
+.product-diagram[data-selection="active"] .diagram-node:not(.is-connected) { opacity: .42; }
+.product-diagram[data-selection="active"] .diagram-edges path { opacity: .18; }
+.product-diagram .diagram-edges path { transition: stroke .2s ease, stroke-width .2s ease, opacity .2s ease; }
+.product-diagram .diagram-edges path.is-active { stroke: var(--product-accent); stroke-width: 2.6; opacity: 1; }
+.diagram-live { min-height: 1.35em; margin: 10px 0 0; color: #696973; font-size: 12px; }
+.diagram-mobile-step { width: 100%; padding: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; border: 0; border-radius: 4px; color: inherit; background: transparent; text-align: left; cursor: pointer; transition: color .2s ease, background-color .2s ease; }
+.diagram-mobile-step:hover, .diagram-mobile-step:focus-visible, .diagram-mobile-step[aria-pressed="true"] { color: var(--product-accent); }
+.diagram-mobile-step:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 3px; }
+.diagram-mobile-number { color: #85858e; font: 10px var(--font-mono); }
+.diagram-mobile-step[aria-pressed="true"] .diagram-mobile-number { color: var(--product-accent); }
 .product-diagram-mobile { display: none; }
 .product-overview { padding-block: 94px; }
 .product-overview-grid, .architecture-detail-grid, .engineering-intro, .status-content-grid, .about-grid { display: grid; grid-template-columns: minmax(260px, .75fr) minmax(0, 1fr); gap: clamp(48px, 10vw, 150px); }

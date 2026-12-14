@@ -29,7 +29,7 @@ export const productFlows: Record<string, ProductFlow> = {
   atomik: {
     width: 1200, height: 340,
     intro: 'The standalone daemon admits and schedules a deployment, then reconciles supported runtimes against local capacity.',
-    note: 'Native processes run with host privileges. OCI is optional; WASI work is progressing. Distributed agents do not yet provide full recovery or resource enforcement.',
+    note: 'Native processes run with host privileges. OCI is optional. WASI Preview 1 runs in the daemon with a guest-memory ceiling; it is not an OS sandbox. Distributed agents do not yet provide full recovery or resource enforcement.',
     nodes: [
       { id: 'cli', x: 25, y: 94, label: 'atomik CLI', detail: 'validate · plan · deploy' },
       { id: 'api', x: 260, y: 94, label: 'Loopback API', detail: 'bearer authentication' },
@@ -37,10 +37,10 @@ export const productFlows: Record<string, ProductFlow> = {
       { id: 'controller', x: 730, y: 94, label: 'Controller + scheduler', detail: 'capacity · health · rollout' },
       { id: 'native', x: 965, y: 30, label: 'Native runtime', detail: 'host process · not sandboxed' },
       { id: 'oci', x: 965, y: 130, label: 'OCI runtime', detail: 'optional · digest-pinned' },
-      { id: 'wasi', x: 965, y: 230, label: 'WASI runtime', detail: 'development in progress', status: 'planned' }
+      { id: 'wasi', x: 965, y: 230, label: 'WASI Preview 1', detail: 'guest memory limit · in-process' }
     ],
     edges: [...chain(['cli', 'api', 'state', 'controller']), { from: 'controller', to: 'native' }, { from: 'controller', to: 'oci' }, { from: 'controller', to: 'wasi' }],
-    mobilePaths: [{ label: 'Standalone workload path', nodes: ['atomik CLI', 'Loopback API', 'Admission + SQLite', 'Capacity and health-aware controller', 'Native process or optional OCI runtime; WASI is in development'] }]
+    mobilePaths: [{ label: 'Standalone workload path', nodes: ['atomik CLI', 'Loopback API', 'Admission + SQLite', 'Capacity and health-aware controller', 'Native process, optional OCI container, or WASI Preview 1 guest'] }]
   },
   vnet: {
     width: 1220, height: 440,

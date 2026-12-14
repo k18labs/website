@@ -8,7 +8,7 @@ repository: https://github.com/k18labs/atomik
 
 ## What Atomik does
 
-Atomik stores desired workload state and reconciles it to runtime processes. The standalone Linux path supports trusted native executables and optional OCI containers. Artifact import stores a local file by SHA-256 digest; manifests refer to the imported path and digest so the daemon can validate the artifact before starting it.
+Atomik stores desired workload state and reconciles it to runtime processes. The standalone Linux path supports trusted native executables, optional OCI containers, and WASI Preview 1 modules. Artifact import stores a local file by SHA-256 digest; manifests refer to the imported path and digest so the daemon can validate the artifact before starting it.
 
 Atomik is experimental. Native workloads run with the daemon user's privileges; cgroup resource ceilings are resource controls, not a sandbox. OCI isolation is provided by the selected engine and does not protect against a compromised host or engine. Do not use Atomik to contain hostile workloads.
 
@@ -57,6 +57,8 @@ Confirm the resulting state with `inspect`. Scaling currently uses recreate beha
 Import local executables into the daemon's private content-addressed store with `atomik artifact import --data-dir <data-dir> ./program`; use the printed path and digest in the manifest. Imports are bounded to 1 GiB. Native and WASI artifacts can use the operator-managed trusted-key directory and Seal detached signatures. OCI signature verification is unsupported and fails closed.
 
 `[resources]` values reserve placement capacity. `[resources.limits]` requests hard ceilings only when the required provider is available: native Linux cgroup v2 needs a delegated subtree with CPU, memory, and PID controllers enabled and `ATOMIK_CGROUP_ROOT` configured for both daemon and CLI. Atomik rejects an unavailable required limit rather than silently launching without it. Hard limits do not remove the daemon user's privileges from native code.
+
+WASI Preview 1 modules run inside the daemon process. They receive only manifest arguments and environment values, with no host directories or network sockets; each module requires `[resources.limits].memory_bytes` between 64 KiB and 4 GiB. That ceiling applies to guest linear memory, not total daemon memory. WASI workloads stop when the daemon exits and are restarted from desired state after it returns. This restricted runtime is not an OS sandbox.
 
 ## Data, secrets, and recovery
 
