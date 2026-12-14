@@ -11,7 +11,7 @@ const portfolioJsonLd = {
   mainEntity: { '@type': 'ItemList', itemListElement: products.map((product, index) => ({ '@type': 'ListItem', position: index + 1, name: product.name, url: new URL(`/solutions/${product.slug}/`, Astro.site).href })) }
 };
 ---
-<BaseLayout title="Solutions" description="Explore K18Labs open infrastructure solutions for workload orchestration, virtual networking, reverse proxying, memory hardening, file integrity and compact operating systems.">
+<BaseLayout title="Solutions" description="Explore K18Labs software for workload orchestration, virtual networking, HTTP proxying, memory diagnostics, file integrity, operating systems and self-hosted backend design.">
   <main id="main-content" class="page-main">
     <script type="application/ld+json" set:html={JSON.stringify(portfolioJsonLd)} />
     <section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light">The portfolio / {String(products.length).padStart(2, '0')} projects</p><h1>Systems for the layers<br />that matter.</h1><p>Independent projects for compute, networking, security and operating systems. Each page describes current capabilities and work in progress.</p></div></section>

@@ -23,8 +23,37 @@ const topicDocs: Record<string, { slug: string; title: string }[]> = {
 const pathParts = Astro.url.pathname.split('/').filter(Boolean);
 const activeTopic = pathParts[2] ?? 'index';
 const headings = pageMeta.headings ?? Astro.props.headings ?? [];
+const socialImage = current ? `/social/solution-${current.slug}.png` : '/social/k18labs.png';
+const socialImageAlt = current ? `${current.name} by K18Labs — ${current.category} software` : 'K18Labs open systems engineering';
+const currentPageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const docStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      headline: title,
+      description,
+      url: currentPageUrl,
+      image: new URL(socialImage, Astro.site).href,
+      inLanguage: 'en',
+      author: { '@id': `${Astro.site!.href}#organization` },
+      publisher: { '@id': `${Astro.site!.href}#organization` },
+      mainEntityOfPage: currentPageUrl
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+        { '@type': 'ListItem', position: 2, name: 'Documentation', item: new URL('/docs/', Astro.site).href },
+        { '@type': 'ListItem', position: 3, name: current?.name ?? 'Branding', item: new URL(`/docs/${project}/`, Astro.site).href },
+        ...(activeTopic !== 'index' ? [{ '@type': 'ListItem', position: 4, name: title, item: currentPageUrl }] : [])
+      ]
+    }
+  ]
+};
 ---
-<BaseLayout title={`${title} — Docs`} description={description} type="article">
+<BaseLayout title={`${title} — Docs`} description={description} type="article" image={socialImage} imageAlt={socialImageAlt}>
+  <script type="application/ld+json" set:html={JSON.stringify(docStructuredData)} />
   <main id="main-content" class="docs-shell">
     <aside class="docs-sidebar" aria-label="Documentation navigation">
       <a class="docs-home-link" href="/docs/">Documentation <span>K18Labs / Field guides</span></a>

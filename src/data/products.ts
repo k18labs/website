@@ -28,7 +28,7 @@ export const products: Product[] = [
     slug: 'atomik', name: 'atomik', category: 'Compute', navSummary: 'Compute orchestration', accent: '#4ADE80', icon: '/branding/products/atomik/icon.svg', licenseStatus: 'Apache-2.0 license file present',
     headline: 'Workload orchestration, built from first principles.',
     summary: 'An experimental Go orchestrator for trusted Linux processes, optional OCI containers, and WASI Preview 1 workloads.',
-    seoDescription: 'Explore atomik, K18Labs’ experimental Linux workload orchestrator for native processes, optional OCI containers, and WASI Preview 1 modules, with distributed operations still gated.',
+    seoDescription: 'Explore atomik, K18Labs’ experimental Linux orchestrator for native processes and optional OCI or WASI Preview 1 workloads. Distributed operation remains gated.',
     status: 'Experimental development · Linux', repository: 'https://github.com/k18labs/atomik', languages: ['Go'],
     detail: 'The standalone daemon handles desired replicas, local-capacity scheduling, authenticated inspection, logs, stop and scaling operations, and revision rollback. It supports native processes, explicitly enabled OCI containers, and WASI Preview 1 modules. This remains experimental and is not a sandbox or production security certification.',
     implemented: ['Native, optional OCI, and WASI Preview 1 standalone runtimes with reconciliation', 'Health checks, capacity scheduling, logs, stop and scaling', 'Readiness-aware rolling deployment and revision rollback', 'Artifact import and trusted signatures for native and WASI file artifacts'],

@@ -1,0 +1,6 @@
+K18Labs branding assets vendored from https://github.com/k18labs/branding
+Pinned source revision: 34da3322b0467ef7d8936253a268203630b874e3
+
+The Apache-2.0 license and TRADEMARKS.md from the branding repository apply.
+See https://github.com/k18labs/branding/blob/34da3322b0467ef7d8936253a268203630b874e3/LICENSE
+and https://github.com/k18labs/branding/blob/34da3322b0467ef7d8936253a268203630b874e3/TRADEMARKS.md.

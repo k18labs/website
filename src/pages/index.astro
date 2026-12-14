@@ -5,19 +5,9 @@ import GithubIcon from '../components/GithubIcon.astro';
 import InfrastructureMap from '../components/InfrastructureMap.astro';
 import { categories, products } from '../data/products';
 const portfolioRows = categories.map((category) => ({ category, projects: products.filter((product) => product.category === category) }));
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'K18Labs',
-  url: Astro.site?.href,
-  logo: new URL('/branding/organization/logo.svg', Astro.site).href,
-  sameAs: ['https://github.com/k18labs'],
-  description: 'Independent systems engineering organization building open infrastructure software.'
-};
 ---
-<BaseLayout title="Home" description="K18Labs builds open-source infrastructure software for workload orchestration, virtual networking, secure proxies, memory diagnostics and compact operating systems.">
+<BaseLayout title="Home" description="K18Labs builds open systems software for compute, networking, security and systems, from Linux orchestration to file integrity and self-hosted backend design.">
   <main id="main-content">
-    <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
     <section class="hero dark-section">
       <div class="container hero-grid">
         <div class="hero-copy">

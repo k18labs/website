@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="memguard by K18Labs"><rect width="1280" height="320" fill="#09090B"/><path d="M0 319.5H1280" stroke="#25252C"/><rect x="248" y="76" width="2" height="168" fill="#F87171"/><svg x="42" y="58" width="180" height="180" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+  <title>memguard by K18Labs</title>
+  <g stroke="#ededed" stroke-width="2.5" stroke-linejoin="round" fill="none">
+    <path d="M50 8 L90 30 V70 L50 92 L10 70 V30 Z"/>
+    <path d="M10 30 L30 41 V59 L10 70 M90 30 L70 41 V59 L90 70 M50 8 V29 M50 71 V92"/>
+    <path d="M50 29 L70 41 V59 L50 71 L30 59 V41 Z"/>
+  </g>
+  <g fill="#f87171"><circle cx="50" cy="29" r="4"/><circle cx="70" cy="41" r="4"/><circle cx="70" cy="59" r="4"/><circle cx="50" cy="71" r="4"/><circle cx="30" cy="59" r="4"/><circle cx="30" cy="41" r="4"/></g>
+</svg><text x="294" y="154" fill="#EDEDED" font-family="Inter,Arial,sans-serif" font-size="77" font-weight="650" letter-spacing="-3">memguard</text><text x="297" y="198" fill="#A1A1AA" font-family="Arial,sans-serif" font-size="22">Native memory protection and diagnostics</text><text x="1195" y="44" fill="#F87171" font-family="Arial,sans-serif" font-size="15" text-anchor="end" letter-spacing="2">K18LABS</text></svg>

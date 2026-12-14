@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="nucleus on dark background">
+  <defs><radialGradient id="nucleus-glow"><stop offset="0" stop-color="#2A281B"/><stop offset="0.58" stop-color="#141414"/><stop offset="1" stop-color="#09090B"/></radialGradient></defs>
+  <rect width="512" height="512" fill="url(#nucleus-glow)"/>
+  <g fill="none" stroke="#EDEDED" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 58 L426 155 V357 L256 454 L86 357 V155 Z"/>
+    <path d="M256 58 V160 M256 352 V454"/>
+    <path d="M86 155 L174 207 L256 160 L338 207 L426 155"/>
+    <path d="M86 357 L174 305 L256 352 L338 305 L426 357"/>
+    <path d="M174 207 V305 M338 207 V305"/>
+    <path d="M174 207 L256 256 L338 207 M174 305 L256 256 L338 305"/>
+  </g>
+  <g fill="#EDEDED">
+    <circle cx="256" cy="58" r="14"/>
+    <circle cx="426" cy="155" r="14"/>
+    <circle cx="426" cy="357" r="14"/>
+    <circle cx="256" cy="454" r="14"/>
+    <circle cx="86" cy="357" r="14"/>
+    <circle cx="86" cy="155" r="14"/>
+  </g>
+  <circle cx="256" cy="256" r="31" fill="#EAB308"/>
+
+</svg>

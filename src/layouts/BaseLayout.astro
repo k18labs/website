@@ -3,11 +3,35 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
-interface Props { title: string; description: string; type?: 'website' | 'article'; image?: string; noindex?: boolean; }
-const { title, description, type = 'website', image = '/branding/organization/share-card.png', noindex = false } = Astro.props;
+interface Props { title: string; description: string; type?: 'website' | 'article'; image?: string; imageAlt?: string; noindex?: boolean; }
+const { title, description, type = 'website', image = '/social/k18labs.png', imageAlt = 'K18Labs open systems engineering', noindex = false } = Astro.props;
 const fullTitle = title === 'Home' ? 'K18Labs — Infrastructure built on better foundations' : title.endsWith('— K18Labs') ? title : `${title} — K18Labs`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const shareImage = new URL(image, Astro.site);
+const siteUrl = Astro.site!.href;
+const brandId = `${siteUrl}#organization`;
+const websiteId = `${siteUrl}#website`;
+const siteStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': brandId,
+      name: 'K18Labs',
+      url: siteUrl,
+      logo: new URL('/branding/organization/logo.svg', Astro.site).href,
+      sameAs: ['https://github.com/k18labs']
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: siteUrl,
+      name: 'K18Labs',
+      publisher: { '@id': brandId },
+      inLanguage: 'en'
+    }
+  ]
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -16,6 +40,8 @@ const shareImage = new URL(image, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fafafa" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/branding/organization/favicon.svg" />
@@ -27,15 +53,17 @@ const shareImage = new URL(image, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:width" content={image.endsWith('.png') ? '1734' : '512'} />
-    <meta property="og:image:height" content={image.endsWith('.png') ? '907' : '512'} />
-    <meta property="og:image:type" content={image.endsWith('.png') ? 'image/png' : 'image/svg+xml'} />
-    <meta property="og:image:alt" content="K18Labs open systems engineering" />
+    <meta property="og:image:secure_url" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
-    <meta name="twitter:image:alt" content="K18Labs open systems engineering" />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(siteStructuredData)} />
     <title>{fullTitle}</title>
   </head>
   <body>

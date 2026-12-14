@@ -15,17 +15,31 @@ const related = products.filter((item) => item.category === product.category && 
 const diagram = productFlows[product.slug];
 const productJsonLd = {
   '@context': 'https://schema.org',
-  '@type': product.slug === 'nucleus' || product.slug === 'k18-arm' ? 'CreativeWork' : 'SoftwareSourceCode',
-  name: product.name,
-  description: product.seoDescription ?? product.summary,
-  url: new URL(`/solutions/${product.slug}/`, Astro.site).href,
-  ...(product.slug !== 'nucleus' && product.slug !== 'k18-arm' ? { codeRepository: product.repository } : {}),
-  publisher: { '@type': 'Organization', name: 'K18Labs', url: Astro.site?.href },
-  ...(product.licenseStatus?.startsWith('Apache') ? { license: 'https://www.apache.org/licenses/LICENSE-2.0' } : {})
+  '@graph': [
+    {
+      '@type': product.slug === 'nucleus' || product.slug === 'k18-arm' ? 'CreativeWork' : 'SoftwareSourceCode',
+      '@id': new URL(`/solutions/${product.slug}/#project`, Astro.site).href,
+      name: product.name,
+      description: product.seoDescription ?? product.summary,
+      url: new URL(`/solutions/${product.slug}/`, Astro.site).href,
+      image: new URL(`/social/solution-${product.slug}.png`, Astro.site).href,
+      ...(product.slug !== 'nucleus' && product.slug !== 'k18-arm' ? { codeRepository: product.repository } : {}),
+      publisher: { '@id': `${Astro.site!.href}#organization` },
+      ...(product.licenseStatus?.startsWith('Apache') ? { license: 'https://www.apache.org/licenses/LICENSE-2.0' } : {})
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+        { '@type': 'ListItem', position: 2, name: 'Solutions', item: new URL('/solutions/', Astro.site).href },
+        { '@type': 'ListItem', position: 3, name: product.name, item: new URL(`/solutions/${product.slug}/`, Astro.site).href }
+      ]
+    }
+  ]
 };
 const productTitle = product.name === 'vNET' ? 'vNET — Virtual Networking' : product.name === 'k18-arm' ? 'k18-arm — ARM64 Systems' : `${product.name} — ${product.category}`;
 ---
-<BaseLayout title={productTitle} description={product.seoDescription ?? product.summary} type="article" image="/branding/organization/share-card.png">
+<BaseLayout title={productTitle} description={product.seoDescription ?? product.summary} type="article" image={`/social/solution-${product.slug}.png`} imageAlt={`${product.name} by K18Labs — ${product.category} software`}>
   <main id="main-content" class="product-page" style={`--product-accent: ${product.accent}`}>
     <script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
     <section class="product-hero dark-section"><div class="container">

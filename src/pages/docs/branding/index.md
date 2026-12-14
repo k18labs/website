@@ -8,7 +8,7 @@ repository: https://github.com/k18labs/branding
 
 ## Choose the correct asset
 
-Product files are grouped under `products/<slug>/`; organization marks are in `organization/`. The branding repository currently provides icon, banner, wordmark, and asset notes for atomik, k18, k18-arm, memguard, relay, seal, and vNET. nucleus is listed on the website but does not yet have a product asset directory in the branding repository. The token directory contains color and typography data for design and web integration.
+Product files are grouped under `products/<slug>/`; organization marks are in `organization/`. The branding repository currently provides icon, banner, wordmark, and asset notes for atomik, k18, k18-arm, memguard, nucleus, relay, seal, and vNET. The website vendors these assets from a pinned branding revision. The token directory contains color and typography data for design and web integration.
 
 Use product marks only when referring to the corresponding K18Labs project. Preserve the icon's proportions, `viewBox`, geometry, and intended colors. SVG assets are resolution independent; use `object-fit: contain` or intrinsic sizing. Master symbols are designed for dark neutral backgrounds, so preview any derived usage on both light and dark surfaces.
 

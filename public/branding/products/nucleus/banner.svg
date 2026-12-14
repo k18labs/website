@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="nucleus by K18Labs">
+  <rect width="1280" height="320" fill="#09090B"/>
+  <path d="M0 319.5 H1280" stroke="#25252C"/>
+  <rect x="248" y="76" width="2" height="168" fill="#EAB308"/>
+  <svg x="42" y="58" width="180" height="180" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet">
+  <g fill="none" stroke="#EDEDED" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 58 L426 155 V357 L256 454 L86 357 V155 Z"/>
+    <path d="M256 58 V160 M256 352 V454"/>
+    <path d="M86 155 L174 207 L256 160 L338 207 L426 155"/>
+    <path d="M86 357 L174 305 L256 352 L338 305 L426 357"/>
+    <path d="M174 207 V305 M338 207 V305"/>
+    <path d="M174 207 L256 256 L338 207 M174 305 L256 256 L338 305"/>
+  </g>
+  <g fill="#EDEDED">
+    <circle cx="256" cy="58" r="14"/>
+    <circle cx="426" cy="155" r="14"/>
+    <circle cx="426" cy="357" r="14"/>
+    <circle cx="256" cy="454" r="14"/>
+    <circle cx="86" cy="357" r="14"/>
+    <circle cx="86" cy="155" r="14"/>
+  </g>
+  <circle cx="256" cy="256" r="31" fill="#EAB308"/>
+
+  </svg>
+  <text x="294" y="154" fill="#EDEDED" font-family="Inter,Arial,sans-serif" font-size="77" font-weight="650" letter-spacing="-3">nucleus</text>
+  <text x="297" y="198" fill="#A1A1AA" font-family="Arial,sans-serif" font-size="22">Self-hosted backend infrastructure</text>
+  <text x="1195" y="44" fill="#EAB308" font-family="Arial,sans-serif" font-size="15" text-anchor="end" letter-spacing="2">K18LABS</text>
+</svg>
