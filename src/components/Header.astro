@@ -49,6 +49,12 @@ import { products } from '../data/products';
   const navDetails = [...document.querySelectorAll<HTMLDetailsElement>('.nav-disclosure')];
   const mobileDetails = document.querySelector<HTMLDetailsElement>('.mobile-nav');
 
+  navDetails.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) navDetails.forEach((other) => { if (other !== item) other.open = false; });
+    });
+  });
+
   mobileDetails?.addEventListener('toggle', () => {
     mobileDetails.querySelector('summary')?.setAttribute('aria-label', mobileDetails.open ? 'Close navigation' : 'Open navigation');
   });

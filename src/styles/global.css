@@ -58,12 +58,18 @@ img, svg { max-width: 100%; }
 .chevron { width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); transition: transform .18s ease; }
 .nav-disclosure[open] .chevron { transform: rotate(225deg) translate(-1px, -1px); }
 .nav-panel { position: absolute; top: calc(100% - 2px); left: -24px; width: 330px; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #fff; border: 1px solid var(--light-border); border-radius: 10px; box-shadow: 0 20px 45px rgba(18, 18, 25, .12); }
+.nav-disclosure > .nav-panel { opacity: 0; transform: translateY(-6px) scale(.99); transform-origin: top left; transition: opacity .16s ease, transform .18s cubic-bezier(.2,.75,.25,1), display .18s allow-discrete; }
+.nav-disclosure[open] > .nav-panel { opacity: 1; transform: translateY(0) scale(1); }
+@starting-style { .nav-disclosure[open] > .nav-panel { opacity: 0; transform: translateY(-6px) scale(.99); } }
 .nav-panel a { padding: 10px; color: var(--light-text); text-decoration: none; border-radius: 6px; font-size: 14px; }
 .nav-panel a:hover { background: #f4f4f6; }
 .nav-panel a:first-child { grid-column: 1 / -1; color: var(--site-accent); background: var(--site-accent-soft); }
 .nav-panel a span { display: block; margin-top: 2px; color: #72727e; font-size: 12px; }
 .nav-panel-small { width: 300px; }
 .nav-panel-small a { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-disclosure > .nav-panel { transition: none; }
+}
 .docs-site-panel { width: 320px; max-height: min(72vh, 600px); overflow-y: auto; }
 .docs-site-panel a span { max-width: 260px; }
 .header-github { width: 40px; height: 40px; display: grid; place-items: center; color: #17171c !important; background: transparent; }
