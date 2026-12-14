@@ -38,7 +38,7 @@ function Render-Card([string]$FileName, [string]$Title, [string]$Category, [stri
 .card{width:1200px;height:630px;padding:34px 56px 32px;position:relative;overflow:hidden;background:#09090b}
 .top{display:flex;align-items:center;justify-content:space-between;height:76px}.top img{width:270px;height:auto}.tag{font-size:14px;letter-spacing:2px;color:#a1a1aa}
 .rule{height:1px;background:#33333b;margin-top:18px}.project{height:310px;display:grid;grid-template-columns:270px 1fr;align-items:center;gap:44px}
-.icon{width:220px;height:220px;object-fit:contain;border:1px solid #303038;border-radius:16px;padding:28px;background:#111116}
+.icon{width:220px;height:220px;object-fit:contain}
 .eyebrow{margin:0 0 18px;font-size:14px;letter-spacing:2px;color:$Accent}.name{margin:0 0 16px;font-size:68px;line-height:1;letter-spacing:-3px}
 .summary{margin:0;max-width:730px;color:#b7b7c0;font-size:28px;line-height:1.35}.bottom{position:absolute;left:56px;right:56px;bottom:34px;display:flex;align-items:center;gap:14px;color:#a1a1aa;font-size:16px}
 .bottom:before{content:'';width:44px;height:2px;background:$Accent}.bottom span:last-child{margin-left:auto;color:#ededf1}.accent{position:absolute;left:0;bottom:0;height:5px;width:100%;background:$Accent}
@@ -79,7 +79,7 @@ $homeProjects = @(
   @{ Name='k18-arm'; Icon='k18-arm'; Accent='#FB923C' }, @{ Name='nucleus'; Icon='nucleus'; Accent='#EAB308' }
 )
 foreach ($product in $homeProjects) {
-  $icon = ConvertTo-FileUrl (Join-Path $brandingRoot "products\$($product.Icon)\icon.svg")
+  $icon = ConvertTo-FileUrl (Join-Path $brandingRoot "products\$($product.Icon)\icon-dark.svg")
   $homeHtml += "<div class=`"project`"><img src=`"$icon`" alt=`"`"><span>$($product.Name)</span></div>"
 }
 $homeHtml += '</div><footer class="footer">k18.systems</footer><div class="accent"></div></main></body></html>'
@@ -91,14 +91,14 @@ $homeProcess = Start-Process -FilePath $EdgePath -ArgumentList $homeArgs -PassTh
 if ($homeProcess.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $homeImagePath)) { throw 'Failed to render the K18Labs home social card.' }
 
 $products = @(
-  @{ Slug='atomik'; Name='atomik'; Category='Compute'; Accent='#4ADE80'; Icon='atomik\icon.svg'; Summary='Linux orchestration for native processes, optional OCI containers, and WASI Preview 1 guests.' },
-  @{ Slug='vnet'; Name='vNET'; Category='Networking'; Accent='#3B82F6'; Icon='vNET\icon.svg'; Summary='Routed Linux networks with private DNS and default-deny firewall policy.' },
-  @{ Slug='relay'; Name='relay'; Category='Networking'; Accent='#2DD4BF'; Icon='relay\icon.svg'; Summary='HTTP/1.1, HTTP/2, and HTTP/3 reverse proxying to configured origins.' },
-  @{ Slug='memguard'; Name='memguard'; Category='Security'; Accent='#F87171'; Icon='memguard\icon.svg'; Summary='Native heap hardening and diagnostics for Linux and Windows applications.' },
-  @{ Slug='seal'; Name='seal'; Category='Security'; Accent='#A78BFA'; Icon='seal\icon.svg'; Summary='Offline file hashing, encrypted-key signatures, and directory manifests.' },
-  @{ Slug='k18'; Name='k18'; Category='Systems'; Accent='#FB923C'; Icon='k18\icon.svg'; Summary='A compact x86-64 system for serving bundled static sites over HTTPS.' },
-  @{ Slug='k18-arm'; Name='k18-arm'; Category='Systems'; Accent='#FB923C'; Icon='k18-arm\icon.svg'; Summary='A design-stage AArch64 system port for k18.' },
-  @{ Slug='nucleus'; Name='nucleus'; Category='Systems'; Accent='#EAB308'; Icon='nucleus\icon.svg'; Summary='A proposed self-hosted backend platform in the design stage.' }
+  @{ Slug='atomik'; Name='atomik'; Category='Compute'; Accent='#4ADE80'; Icon='atomik\icon-dark.svg'; Summary='Linux orchestration for native processes, optional OCI containers, and WASI Preview 1 guests.' },
+  @{ Slug='vnet'; Name='vNET'; Category='Networking'; Accent='#3B82F6'; Icon='vNET\icon-dark.svg'; Summary='Routed Linux networks with private DNS and default-deny firewall policy.' },
+  @{ Slug='relay'; Name='relay'; Category='Networking'; Accent='#2DD4BF'; Icon='relay\icon-dark.svg'; Summary='HTTP/1.1, HTTP/2, and HTTP/3 reverse proxying to configured origins.' },
+  @{ Slug='memguard'; Name='memguard'; Category='Security'; Accent='#F87171'; Icon='memguard\icon-dark.svg'; Summary='Native heap hardening and diagnostics for Linux and Windows applications.' },
+  @{ Slug='seal'; Name='seal'; Category='Security'; Accent='#A78BFA'; Icon='seal\icon-dark.svg'; Summary='Offline file hashing, encrypted-key signatures, and directory manifests.' },
+  @{ Slug='k18'; Name='k18'; Category='Systems'; Accent='#FB923C'; Icon='k18\icon-dark.svg'; Summary='A compact x86-64 system for serving bundled static sites over HTTPS.' },
+  @{ Slug='k18-arm'; Name='k18-arm'; Category='Systems'; Accent='#FB923C'; Icon='k18-arm\icon-dark.svg'; Summary='A design-stage AArch64 system port for k18.' },
+  @{ Slug='nucleus'; Name='nucleus'; Category='Systems'; Accent='#EAB308'; Icon='nucleus\icon-dark.svg'; Summary='A proposed self-hosted backend platform in the design stage.' }
 )
 foreach ($product in $products) {
   Render-Card "solution-$($product.Slug)" $product.Name $product.Category $product.Summary $product.Accent "products\$($product.Icon)"
