@@ -44,4 +44,4 @@ The service is one static site per server image, serves GET/HEAD, accepts bounde
 
 ## Developer reference
 
-Use `make test` for the core crypto suite and the QEMU suites listed above for integration and hostile-client coverage. `CLAUDE.md` defines repository-specific engineering rules. Read [commands](https://github.com/k18labs/k18/blob/main/docs/commands.md), [internals](https://github.com/k18labs/k18/blob/main/docs/internals.md), [assembly interface](https://github.com/k18labs/k18/blob/main/docs/assembly-interface.md), and [contributing](https://github.com/k18labs/k18/blob/main/CONTRIBUTING.md) before changing boot, network, or TLS code.
+Use `make test` for the core crypto suite and the QEMU suites listed above for integration and hostile-client coverage. `CLAUDE.md` defines repository-specific engineering rules. Read [commands](https://github.com/k18labs/k18/blob/main/docs/commands.md), [internals](https://github.com/k18labs/k18/blob/main/docs/internals.md), and [contributing](https://github.com/k18labs/k18/blob/main/CONTRIBUTING.md) before changing boot, network, or TLS code.

@@ -39,4 +39,4 @@ cargo run -p vnet-cli --bin vnet -- doctor
 
 Use `vnet run` with a configured network and command, or create an endpoint and run an agent. The workload namespace receives only the configured routed connectivity. Traffic is denied unless an explicit policy permits it. DNS records are scoped to the network and serve A/AAAA records locally; they are not general recursive DNS.
 
-For daemon authentication, use the [API and service guide](../operations/). For common setup errors, see [troubleshooting](https://github.com/k18labs/vNET/blob/main/docs/TROUBLESHOOTING.md).
+For daemon authentication, use the [API and service guide](../operations/). For setup issues, review `vnet doctor`, the agent logs, and the repository's [current README](https://github.com/k18labs/vNET/blob/main/README.md).

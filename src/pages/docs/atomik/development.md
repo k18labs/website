@@ -29,4 +29,4 @@ Scheduler benchmarks are deterministic harness workloads, not production capacit
 
 Keep code and docs aligned. For a runtime change, add focused regression coverage, update README current status, update the relevant operator guide, and add release notes when user-visible behavior changes. State platform scope, privileges, failure behavior, and any unsupported provider combination.
 
-Review [contribution guidance](https://github.com/k18labs/atomik/blob/main/CONTRIBUTING.md), [design gates](https://github.com/k18labs/atomik/blob/main/DESIGN.md), and the [documentation index](https://github.com/k18labs/atomik/blob/main/docs/README.md). Never label a capability supported based only on a design milestone or control-plane API response.
+Review [contribution guidance](https://github.com/k18labs/atomik/blob/main/CONTRIBUTING.md), [design gates](https://github.com/k18labs/atomik/blob/main/DESIGN.md), and the [repository README](https://github.com/k18labs/atomik/blob/main/README.md). Never label a capability supported based only on a design milestone or control-plane API response.

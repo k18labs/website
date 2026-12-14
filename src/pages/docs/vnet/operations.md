@@ -29,4 +29,4 @@ Endpoints created separately persist in desired state and are reconciled by the 
 
 For missing prerequisites, verify Linux tools and effective capabilities. For stale state, confirm daemon and agent database paths match. For DNS failures, check agent health and endpoint registration. For remote API failures, check listener binding, server trust, client CA, client certificate, and token. Cross-host connection failure may be an unsupported feature rather than a local configuration problem: endpoint metadata does not install remote WireGuard peers.
 
-See the detailed [troubleshooting guide](https://github.com/k18labs/vNET/blob/main/docs/TROUBLESHOOTING.md) and [API reference](https://github.com/k18labs/vNET/blob/main/docs/API.md).
+See the repository [README](https://github.com/k18labs/vNET/blob/main/README.md) and [API reference](https://github.com/k18labs/vNET/blob/main/docs/API.md).

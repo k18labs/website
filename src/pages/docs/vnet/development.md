@@ -28,4 +28,4 @@ The workspace separates core config, controller/state, dataplane, agent, overlay
 
 ## Contributor checklist
 
-Before a change, read the root [design](https://github.com/k18labs/vNET/blob/main/DESIGN.md), [security policy](https://github.com/k18labs/vNET/blob/main/SECURITY.md), [implementation status](https://github.com/k18labs/vNET/blob/main/docs/IMPLEMENTATION_STATUS.md), and [docs index](https://github.com/k18labs/vNET/blob/main/docs/README.md). Update status and operator docs with evidence whenever implementation behavior changes.
+Before a change, read the root [design](https://github.com/k18labs/vNET/blob/main/DESIGN.md), [security policy](https://github.com/k18labs/vNET/blob/main/SECURITY.md), [implementation status](https://github.com/k18labs/vNET/blob/main/docs/IMPLEMENTATION_STATUS.md), and [README](https://github.com/k18labs/vNET/blob/main/README.md). Update status and operator docs with evidence whenever implementation behavior changes.

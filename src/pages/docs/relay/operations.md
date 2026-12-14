@@ -24,4 +24,4 @@ Open TCP for HTTP/1.1 and HTTP/2. Open UDP on the same numeric port for HTTP/3 w
 
 Run `relay check --config FILE` before restart. If the process cannot bind, check port ownership for both TCP and UDP. If upstream requests fail, verify origin reachability from the service identity and upstream certificate trust. If clients see timeout or truncated responses, inspect configured response/body deadlines and the client's ability to continue reading. `CONNECT` and protocol upgrades are intentionally unsupported; forwarded identity headers are stripped.
 
-See the detailed [troubleshooting guide](https://github.com/k18labs/relay/blob/main/docs/TROUBLESHOOTING.md), [deployment checklist](https://github.com/k18labs/relay/blob/main/docs/DEPLOYMENT.md), and [release checklist](https://github.com/k18labs/relay/blob/main/docs/RELEASE_CHECKLIST.md).
+See the repository [README](https://github.com/k18labs/relay/blob/main/README.md), [deployment checklist](https://github.com/k18labs/relay/blob/main/docs/DEPLOYMENT.md), and [release checklist](https://github.com/k18labs/relay/blob/main/docs/RELEASE_CHECKLIST.md).
